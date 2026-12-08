@@ -39,18 +39,21 @@
   }
 
   function railItem(h) {
-    const item = document.createElement('div');
+    const item = document.createElement('button');
+    item.type = 'button';
     item.className = 'rail-item reveal';
+    item.setAttribute('aria-label', '查看光锥《' + h.cone + '》');
+    item.setAttribute('aria-haspopup', 'dialog');
     item.style.setProperty('--hue', h.hue);
     item.innerHTML =
-      '<div class="rail-frame">' +
-        '<div class="cone-fallback"><span>∞</span><em>光锥</em></div>' +
-        '<img src="' + CONE_DIR + h.id + '.webp" alt="' + h.name + '的光锥「' + h.cone + '」" loading="lazy" />' +
-      '</div>' +
-      '<p class="rail-name">' + h.cone + '</p>' +
-      '<p class="rail-owner">' + h.name + '</p>';
+      '<span class="rail-frame">' +
+        '<span class="cone-fallback" aria-hidden="true"><span>∞</span><em>光锥</em></span>' +
+        '<img src="' + CONE_DIR + h.id + '.webp" alt="" loading="lazy" />' +
+      '</span>' +
+      '<span class="rail-name">' + h.cone + '</span>' +
+      '<span class="rail-owner">' + h.name + '</span>';
     bindImageFallback(item.querySelector('img'));
-    item.addEventListener('click', () => AMP.modal.open(h));
+    item.addEventListener('click', () => AMP.modal.open(h, { kind: 'cone', trigger: item }));
     return item;
   }
 
@@ -68,6 +71,7 @@
       fragRail.appendChild(railItem(h));
     });
 
+    fragRail.appendChild(railItem(data.thirteenth));
     grid.appendChild(fragGrid);
     rail.appendChild(fragRail);
   }

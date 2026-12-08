@@ -1,0 +1,55 @@
+/* Guided route: keep the gateway short and the archive clearly secondary. */
+.hero-cinematic + #about{padding-block:clamp(58px,7vw,104px) clamp(17px,2vw,30px)}
+#about .section-head{margin-bottom:0}
+#about .section-lead{max-width:34em;margin-inline:auto}
+.route-choices{
+  display:flex;justify-content:center;align-items:stretch;flex-wrap:wrap;gap:11px;
+  max-width:600px;margin:clamp(21px,3vw,31px) auto 0
+}
+.route-choice{
+  display:grid;align-content:center;gap:2px;min-width:188px;padding:10px 19px;
+  border:1px solid #b3986659;border-radius:10px;background:#131424d9;
+  color:#fae7b7;text-align:left;line-height:1.5;transition:background-color .18s,border-color .18s
+}
+.route-choice small{font-size:10px;letter-spacing:.13em;color:#d7c7a8}
+.route-choice strong{font-size:14px;font-weight:600}
+.route-choice strong span{margin-inline-start:9px}
+.route-choice-main{color:#fff0cb;border-color:#d0aa68a8;background:linear-gradient(135deg,#534124,#322b25)}
+.route-choice-side{color:#dce6fc;border-color:#8dace34a}
+.route-choice-side small{color:#b2bed7}
+.route-choice:hover,.route-choice:focus-visible{border-color:#f1d59c;background-color:#302638}
+.route-choice:focus-visible,.world-notes summary:focus-visible,.lore-index a:focus-visible,.trail-switch:focus-visible{outline:2px solid #f1d59c;outline-offset:4px}
+.world-notes{max-width:980px;margin:15px auto 0}
+.world-notes summary{
+  width:fit-content;min-height:44px;margin-inline:auto;padding:10px 0;color:#d1ba8e;
+  cursor:pointer;font-size:12px;text-align:center
+}
+.world-notes summary span{margin-inline-start:6px;color:#a6abc0}
+.world-notes[open] .about-grid{margin-top:14px}
+.world-notes .about-card,.world-notes .tri-path{opacity:1;transform:none}
+#about + .trail-map{padding-top:clamp(26px,4vw,56px)}
+#about + .trail-map::before{display:none}
+#fire-map .section-head{margin-bottom:clamp(25px,4vw,42px)}
+.trail-cast{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:14px 0 0;font-size:12px}
+.trail-cast > span{color:#b3bcd4}
+.trail-cast a{border:1px solid #b6c5ef49;border-radius:7px;color:#e5ecff;padding:7px 9px;min-height:40px;display:inline-flex;align-items:center}
+.trail-cast a:hover{border-color:var(--accent);background:#d8e2ff13}
+.trail-cast a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.trail-actions .route-epilogue,.chronicle-siblings .route-epilogue{color:#ffdbef;font-weight:600}
+.trail-switch{display:none}
+.lore-index{
+  display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 12px;
+  margin:0 auto clamp(21px,4vw,37px);color:#d2bb8c;font-size:12px
+}
+.lore-index span{font-weight:600}
+.lore-index a{display:inline-flex;align-items:center;min-height:44px;padding:0 9px;color:#e7d8ba;text-decoration:underline;text-underline-offset:4px}
+#heirGrid,#trail-chooser{scroll-margin-top:12px}
+@media(max-width:760px){
+  .route-choices{gap:8px}
+  #fire-map .section-tag{letter-spacing:.09em}
+  #fire-map .section-tag::before,#fire-map .section-tag::after{display:none}
+  .route-choice{min-width:0;flex:1 1 129px;max-width:222px;padding-inline:12px}
+  .trail-switch{display:inline-flex;align-items:center;min-height:44px;margin-top:5px;color:#b5c7ed;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+  .trail-story{scroll-margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){.route-choice{transition:none}}

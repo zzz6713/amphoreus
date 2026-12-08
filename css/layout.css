@@ -34,65 +34,83 @@
 .nav-links a.is-active{ color:var(--gold-soft); }
 .nav-links a.is-active::after{ width:100%; }
 
-/* ---------- 首屏 ---------- */
+/* ---------- 首屏：星海中的莫比乌斯环 ---------- */
 .hero{
   position:relative; z-index:2;
   min-height:100svh;
-  display:grid; place-items:center;
-  padding:110px 20px 90px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:clamp(64px,10svh,108px) 20px 36px;
   overflow:hidden;
   isolation:isolate;
 }
-/* 在无限符号与标题之间压一层暗影，保证文字可读 */
-.hero::after{
-  content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
-  background:radial-gradient(48% 36% at 50% 48%,rgba(5,6,10,.78) 0%,rgba(5,6,10,.42) 46%,transparent 74%);
+.hero-art{
+  position:relative; z-index:0; width:100%;
+  height:clamp(138px,32svh,350px);
+  flex:none; pointer-events:none;
 }
-
-.hero-ring{
-  position:absolute; top:50%; left:50%;
-  width:min(96vmin,980px); aspect-ratio:1;
+/* Wide, transparent gradients make the nebula continuous with the page starfield. */
+.hero-art::before{
+  content:""; position:absolute; top:51%; left:50%;
+  width:min(1920px,116vw); height:clamp(280px,55vw,720px);
   transform:translate(-50%,-50%);
-  border:1px solid rgba(213,180,109,.09);
-  border-radius:50%;
-  animation:ringSpin 140s linear infinite;
+  background:
+    radial-gradient(ellipse 45% 43% at 45% 48%,rgba(49,93,210,.41) 0%,rgba(36,80,165,.23) 43%,rgba(27,63,135,.075) 72%,rgba(27,63,135,0) 100%),
+    radial-gradient(ellipse 45% 32% at 54% 34%,rgba(39,117,160,.27) 0%,rgba(30,87,135,.13) 49%,rgba(30,87,135,0) 100%),
+    radial-gradient(ellipse 42% 34% at 57% 65%,rgba(120,64,184,.31) 0%,rgba(86,45,151,.16) 46%,rgba(75,39,137,.065) 72%,rgba(75,39,137,0) 100%);
 }
-.hero-ring::before{
-  content:""; position:absolute; inset:9%;
-  border:1px dashed rgba(164,140,216,.12);
-  border-radius:50%;
-}
-@keyframes ringSpin{ to{ transform:translate(-50%,-50%) rotate(360deg); } }
 
 .infinity{
-  position:absolute; top:50%; left:50%;
-  width:min(1180px,104vw);
-  transform:translate(-50%,-50%);
-  z-index:3;
-  opacity:1; pointer-events:none;
+  position:absolute; top:51%; left:50%;
+  width:min(1180px,119vw); height:auto; max-width:none;
+  display:block; transform:translate(-50%,-50%);
 }
-.infinity-path{
-  fill:none; stroke:url(#goldLine); stroke-width:1.6;
-  filter:url(#glow);
-  stroke-dasharray:2400; stroke-dashoffset:2400;
-  animation:drawIn 3.2s var(--ease) .3s forwards;
+.hero-inner{
+  position:relative; z-index:1; text-align:center; width:min(100%,840px);
 }
-.infinity-dash{
-  fill:none; stroke:rgba(246,223,163,.55); stroke-width:2.2;
-  stroke-linecap:round; stroke-dasharray:2 26;
-  animation:dashFlow 26s linear infinite;
-  opacity:0;
-  animation-delay:2.6s;
+.hero .hero-title{
+  font-size:clamp(50px,min(9.5vw,13svh),138px);
 }
-@keyframes drawIn{ to{ stroke-dashoffset:0; } }
-@keyframes dashFlow{
-  0%{ stroke-dashoffset:0; opacity:0; }
-  8%{ opacity:.7; }
-  100%{ stroke-dashoffset:-900; opacity:.7; }
-}
-.wisp{ fill:var(--gold-soft); filter:drop-shadow(0 0 8px var(--gold)); }
+.hero .hero-kicker{ margin-bottom:clamp(8px,1.6svh,18px); }
+.hero .hero-sub{ margin-top:clamp(10px,2svh,20px); }
+.hero .hero-quote{ margin-top:clamp(14px,3svh,30px); }
+.hero .scroll-cue{ margin-top:clamp(18px,4svh,42px); }
+.hero .scroll-cue i{ height:clamp(22px,5svh,54px); }
 
-.hero-inner{ position:relative; z-index:3; text-align:center; max-width:840px; }
+@media (max-width:600px){
+  .hero-art{ height:clamp(135px,34vw,220px); }
+  .hero .hero-kicker{ gap:8px; letter-spacing:.25em; }
+  .hero .hero-greek{ font-size:11px; letter-spacing:.35em; }
+}
+
+@media (max-height:540px) and (min-width:601px){
+  .hero{ padding-top:62px; padding-bottom:24px; }
+  .infinity{ width:min(800px,100vw,170svh); }
+}
+
+
+/* Desktop composition; narrow and short screens retain the centered stack. */
+@media (min-width:900px) and (min-height:600px){
+  .hero{
+    align-items:flex-start; justify-content:flex-end;
+    padding:96px clamp(54px,9.25vw,180px) clamp(108px,14svh,160px);
+  }
+  .hero-art{
+    position:absolute; top:36%; left:0; width:100%; height:0;
+    transform:translate3d(var(--hero-drift-x,0px),var(--hero-drift-y,0px),0);
+  }
+  .hero-art::before,.hero-art .infinity{ top:0; left:65%; }
+  .hero-art .infinity{ width:min(1210px,86vw); }
+  .hero-inner{ text-align:left; width:min(100%,538px); }
+  .hero .hero-kicker{ justify-content:flex-start; margin-bottom:clamp(12px,1.8svh,20px); }
+  .hero .hero-greek,.hero .hero-title,.hero .hero-sub,.hero .scroll-cue{ text-indent:0; }
+  .hero .hero-title{ width:max-content; max-width:100%; font-size:clamp(56px,min(8.4vw,12svh),132px); }
+  .hero .hero-quote{ margin-left:0; margin-right:0; max-width:410px; }
+  .hero .scroll-cue{ flex-direction:row; gap:12px; margin-top:clamp(18px,3svh,34px); }
+  .hero .scroll-cue i{ height:20px; }
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-art{ transform:none; }
+}
 
 .hero-kicker{
   display:flex; align-items:center; justify-content:center; gap:14px;

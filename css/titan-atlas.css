@@ -1,0 +1,40 @@
+/* 泰坦与火种图鉴 */
+.titan-atlas{max-width:1300px;margin-inline:auto;scroll-margin-top:70px}
+.titan-atlas .section-head{margin-bottom:clamp(24px,5vw,50px)}
+.titan-atlas-note,.titan-atlas-credit{font-size:12px;line-height:1.75;color:#bdc6df}
+.titan-atlas-note{margin:10px 0 0}
+.titan-atlas-credit{margin:16px 0 0;text-align:center}
+.titan-atlas-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:14px}
+.titan-atlas .titan-atlas-group{
+  min-width:0;padding:16px;border:1px solid #8999c540;border-radius:16px;
+  background:linear-gradient(158deg,#1d2136e3,#0c1020eb)
+}
+.titan-atlas .titan-atlas-group::before{display:none}
+.titan-atlas-kicker{margin:0 0 4px;color:var(--atlas-accent);font-size:11px;letter-spacing:.17em}
+.titan-atlas-group h3{margin:0 0 14px;color:#fff4de;font:500 25px/1.2 var(--display);letter-spacing:.12em}
+.titan-atlas-entries{display:grid;gap:7px}
+.titan-atlas-entry{min-width:0;border:1px solid #adbce126;border-radius:9px;background:#0b1223b3}
+.titan-atlas-entry[open]{border-color:#adbce176}
+.titan-atlas-entry summary{
+  display:grid;grid-template-columns:12px minmax(0,1fr) 14px;align-items:center;gap:9px;
+  min-height:48px;padding:7px 10px;list-style:none;cursor:pointer;color:#f5f2ff;border-radius:8px
+}
+.titan-atlas-entry summary::-webkit-details-marker{display:none}
+.titan-atlas-entry summary:hover,.titan-atlas-entry[open] summary{background:#a9bbf116}
+.titan-summary-name{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+.titan-summary-name strong{font-weight:600;font-size:14px}
+.titan-summary-name small{font-size:11px;color:var(--atlas-accent)}
+.titan-flame-mark{width:7px;height:7px;transform:rotate(45deg);border:1px solid currentColor;color:var(--atlas-accent);box-shadow:0 0 7px currentColor}
+.titan-disclosure{color:var(--atlas-accent);text-align:center}
+.titan-disclosure::before{content:"+"}
+.titan-atlas-entry[open] .titan-disclosure::before{content:"−"}
+.titan-atlas-entry dl{margin:0;padding:5px 10px 10px}
+.titan-atlas-entry dl>div{padding:7px 0}
+.titan-atlas-entry dl>div+div{border-top:1px solid #a5b5df22}
+.titan-atlas-entry dt{margin:0;color:var(--atlas-accent);font-size:11px;font-weight:600;letter-spacing:.08em}
+.titan-atlas-entry dd{margin:3px 0 0;color:#dee4f4;font-size:13px;line-height:1.7}
+.titan-atlas-entry a,.titan-atlas-credit a{color:#fae0ab;text-decoration:underline;text-underline-offset:3px}
+.titan-atlas a:focus-visible,.titan-atlas summary:focus-visible{outline:2px solid #f5d996;outline-offset:2px}
+@media(max-width:1000px){.titan-atlas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.titan-atlas-grid{grid-template-columns:minmax(0,1fr)}}
+

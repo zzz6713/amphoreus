@@ -9,7 +9,13 @@
   if (!canvas) return;
 
   const ctx = canvas.getContext('2d');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const desktopHero = window.matchMedia('(min-width: 900px) and (min-height: 600px)');
+  const heroArt = document.querySelector('.hero-art');
+  let reduce = motion.matches;
+  let lastHeroX = 0, lastHeroY = 0;
+  let lastTime = null;
 
   let w = 0, h = 0, dpr = 1;
   let stars = [];
@@ -59,17 +65,35 @@
     });
   }
 
+  function setHeroDrift() {
+    if (!heroArt) return;
+    const enabled = !reduce && finePointer.matches && desktopHero.matches;
+    const x = enabled ? Math.round(pointer.x * 1000) / 1000 : 0;
+    const y = enabled ? Math.round(pointer.y * 1000) / 1000 : 0;
+    if (x === lastHeroX && y === lastHeroY) return;
+    lastHeroX = x;
+    lastHeroY = y;
+    heroArt.style.setProperty('--hero-drift-x', (x * 42).toFixed(2) + 'px');
+    heroArt.style.setProperty('--hero-drift-y', (y * 29).toFixed(2) + 'px');
+    heroArt.style.setProperty('--hero-tilt-x', (-y * 16).toFixed(2) + 'deg');
+    heroArt.style.setProperty('--hero-tilt-y', (x * 20).toFixed(2) + 'deg');
+  }
+
   let t = 0;
-  function frame() {
+  function frame(now) {
     t += 0.016;
-    pointer.x += (pointer.tx - pointer.x) * 0.05;
-    pointer.y += (pointer.ty - pointer.y) * 0.05;
+    const dt = lastTime === null ? 16.7 : Math.min(50, now - lastTime);
+    lastTime = now;
+    const follow = 1 - Math.exp(-dt / 105);
+    pointer.x += (pointer.tx - pointer.x) * follow;
+    pointer.y += (pointer.ty - pointer.y) * follow;
+    setHeroDrift();
 
     ctx.clearRect(0, 0, w, h);
 
     for (const s of stars) {
-      const dx = pointer.x * s.depth * 26;
-      const dy = pointer.y * s.depth * 26;
+      const dx = pointer.x * s.depth * 62;
+      const dy = pointer.y * s.depth * 46;
       const twinkle = reduce ? 1 : 0.62 + 0.38 * Math.sin(t * s.tw + s.phase);
 
       ctx.beginPath();
@@ -115,14 +139,22 @@
   }
 
   window.addEventListener('resize', resize);
-  window.addEventListener('mousemove', (e) => {
-    pointer.tx = (e.clientX / window.innerWidth - 0.5) * 2;
-    pointer.ty = (e.clientY / window.innerHeight - 0.5) * 2;
+  function resetPointer() { pointer.tx = pointer.ty = 0; }
+  function clampPointer(value) { return Math.min(1, Math.max(-1, value)); }
+  window.addEventListener('pointermove', (e) => {
+    if (reduce || !finePointer.matches || e.pointerType !== 'mouse') return;
+    pointer.tx = clampPointer((e.clientX / window.innerWidth - 0.5) * 2);
+    pointer.ty = clampPointer((e.clientY / window.innerHeight - 0.5) * 2);
   }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', resetPointer);
+  window.addEventListener('blur', resetPointer);
+  finePointer.addEventListener('change', resetPointer);
+  motion.addEventListener('change', () => {
+    reduce = motion.matches;
+    if (reduce) { resetPointer(); pointer.x = pointer.y = 0; shooting = []; }
+  });
 
   resize();
   requestAnimationFrame(frame);
-  if (!reduce) {
-    setInterval(() => { if (shooting.length < 2) spawnShooting(); }, 7800);
-  }
+  setInterval(() => { if (!reduce && shooting.length < 2) spawnShooting(); }, 7800);
 })();

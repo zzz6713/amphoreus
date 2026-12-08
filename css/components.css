@@ -127,8 +127,17 @@
   flex:0 0 clamp(180px,23vw,236px);
   scroll-snap-align:center;
   text-align:center;
+  display:block;
+  min-width:0;
+  padding:0;
+}
+.rail-item:focus-visible{
+  outline:2px solid var(--gold-soft);
+  outline-offset:2px;
+  border-radius:10px;
 }
 .rail-frame{
+  display:block;
   position:relative; aspect-ratio:3/4.6; border-radius:10px; overflow:hidden;
   border:1px solid rgba(255,255,255,.08);
   background:linear-gradient(160deg,#12131f,#06070d);
@@ -142,11 +151,11 @@
   border-color:rgba(213,180,109,.4);
   box-shadow:0 26px 60px -34px rgba(213,180,109,.6);
 }
-.rail-name{
+.rail-name{ display:block;
   margin:14px 0 0; font-family:var(--display); font-size:14.5px;
   letter-spacing:.1em; color:rgba(246,223,163,.86);
 }
-.rail-owner{
+.rail-owner{ display:block;
   margin:6px 0 0; font-size:11px; letter-spacing:.24em; color:var(--muted); font-family:var(--display);}
 
 /* ---------- 第十三位 ---------- */
@@ -320,6 +329,7 @@
   scrollbar-width:thin;
   scrollbar-color:rgba(213,180,109,.3) transparent;
 }
+.modal-body [hidden]{ display:none; }
 .modal-body::-webkit-scrollbar{ width:4px; }
 .modal-body::-webkit-scrollbar-thumb{ background:rgba(213,180,109,.3); border-radius:99px; }
 

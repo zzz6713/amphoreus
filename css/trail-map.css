@@ -1,0 +1,131 @@
+/* 逐火星图：独立于首屏，默认呈现可阅读的静态内容。 */
+.trail-map{max-width:1280px;margin-inline:auto;scroll-margin-top:72px}
+.trail-map .section-head{margin-bottom:clamp(28px,5vw,56px)}
+.trail-shell{
+  --trail-line:rgba(185,193,242,.2);
+  display:grid;gap:14px;padding:7px;border:1px solid var(--trail-line);
+  border-radius:24px;background:linear-gradient(135deg,rgba(16,21,45,.67),rgba(8,10,21,.9));
+}
+.trail-shell[data-ready]{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.trail-map [hidden]{display:none}
+.trail-sky{container-type:inline-size;
+  position:relative;min-height:370px;overflow:hidden;isolation:isolate;border-radius:18px;
+  background:radial-gradient(ellipse at 51% 40%,#232648 0%,#11152d 49%,#090b16 88%);
+}
+.trail-chart{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.trail-orbits{fill:none;stroke:#a8b9fb;stroke-opacity:.16;stroke-width:.65}
+.trail-dust{fill:#bedaff;opacity:.64}
+.trail-loop-haze,.trail-loop-ribbon,.trail-loop-core,.trail-loop-flow,.trail-bridge-shadow,.trail-return,.trail-return-arrow{fill:none;vector-effect:non-scaling-stroke}
+.trail-loop-haze{stroke:url(#trail-ribbon);stroke-width:25;opacity:.18;filter:blur(7px)}
+.trail-loop-ribbon{stroke:url(#trail-ribbon);stroke-width:8;opacity:.32}
+.trail-loop-core{stroke:url(#trail-ribbon);stroke-width:1.8;opacity:.91}
+.trail-loop-flow{stroke:#eeefff;stroke-width:1.1;stroke-dasharray:4 14;opacity:.48}
+.trail-bridge-shadow{stroke:url(#trail-bridge-fade);stroke-width:14;stroke-linecap:round}
+.trail-return{stroke:url(#trail-completion);stroke-width:2.8}
+.trail-return-arrow{stroke:#ffe6f4;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.trail-caption{position:absolute;inset:auto auto 16px 18px;color:#b8c8ec;font:10px var(--display);letter-spacing:.17em}
+.trail-caption b{color:#f4d9ea;font-weight:600;letter-spacing:.1em}
+.trail-caption b::before{content:"";display:inline-block;margin:0 8px 3px 6px;width:13px;height:1px;background:#b6bce5}
+.trail-node{
+  position:absolute;z-index:1;top:var(--y);left:var(--x);transform:translate(-50%,-50%);
+  display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;
+  color:var(--accent);transition:background .2s;
+}
+.trail-node:hover,.trail-node[aria-pressed=true]{background:rgba(223,226,255,.08)}
+.trail-node:focus-visible,.trail-actions a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.trail-gem{
+  display:block;width:13px;height:13px;transform:rotate(45deg);border:1px solid currentColor;
+  background:#0b1226;box-shadow:0 0 15px currentColor;transition:background .2s,box-shadow .2s;
+}
+.trail-node[aria-pressed=true] .trail-gem{background:#fff;box-shadow:0 0 0 4px rgba(233,237,255,.15),0 0 22px currentColor}
+.trail-marker{
+  position:absolute;top:calc(100% - 1px);display:grid;justify-items:center;gap:2px;
+  padding:3px 7px 4px;border-radius:7px;background:rgba(8,12,25,.93);width:max-content;max-width:min(136px, 19cqw);text-align:center;
+}
+.trail-marker small{font:10px var(--display);letter-spacing:.12em}
+.trail-marker strong{font-size:12px;line-height:1.35;font-weight:500;color:#f6f2ff}
+.trail-node[data-label="above"] .trail-marker{top:auto;bottom:calc(100% - 1px)}
+.trail-marker{max-width:min(136px,20cqw)}
+.trail-node[aria-pressed=true] .trail-marker{box-shadow:0 0 0 1px var(--accent)}
+.trail-node[aria-pressed=true]{z-index:2}
+.trail-actions .trail-restart{color:#ffcfeb;font-weight:600}
+.trail-stories{
+  align-self:stretch;display:grid;align-items:center;padding:clamp(18px,3.7vw,45px);
+  border:1px solid rgba(185,193,242,.1);border-radius:18px;
+  background:linear-gradient(155deg,rgba(48,47,78,.35),rgba(10,13,26,.6));
+}
+.trail-story{min-width:0}
+.trail-story+.trail-story:not([hidden]){margin-top:20px}
+.trail-shell[data-ready] .trail-story{margin-top:0}
+.trail-story .trail-step{display:flex;gap:9px;align-items:center;color:var(--accent);font-size:12px;letter-spacing:.12em;margin:0 0 14px}
+.trail-step span{padding:3px 6px;border:1px solid currentColor;border-radius:3px;font-family:var(--display)}
+.trail-story h3{color:#fcf2d9;font:500 clamp(22px,3vw,35px)/1.2 var(--display);margin:0 0 14px}
+.trail-story .trail-story-teaser{font-size:15px;font-weight:600;line-height:1.6;color:var(--accent);margin:0 0 8px}
+.trail-story .trail-story-copy{font-size:14px;line-height:1.9;color:#d6d9ea;margin:0}
+.trail-actions{display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:15px}
+.trail-actions a{display:inline-flex;align-items:center;gap:4px;min-height:42px;color:var(--accent);font-size:13px;text-decoration:underline;text-underline-offset:.3em}
+@media (max-width:760px){
+  .trail-shell[data-ready]{grid-template-columns:minmax(0,1fr)}
+  .trail-sky{min-height:clamp(285px,72vw,365px)}
+  .trail-caption{font-size:9px;left:11px;bottom:12px}
+  .trail-marker{padding:4px 6px;max-width:none;top:calc(100% - 5px)}
+  .trail-node[data-label="above"] .trail-marker{bottom:calc(100% - 5px)}
+  .trail-marker small{font:600 12px/1 var(--sans)}
+  .trail-marker small span{display:none}
+  .trail-marker strong{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .trail-stories{padding:18px}
+}
+@media (prefers-reduced-motion:reduce){.trail-node,.trail-gem{transition:none}}
+
+/* 星图彩蛋：维持星点的坐标与层级，留言区不覆盖图面。 */
+.trail-stage{display:flex;flex-direction:column;gap:7px;min-width:0}
+.trail-stage .trail-sky{flex:1}
+.trail-dawn-tail{fill:none;stroke:#ffe6a1;stroke-width:3.5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.trail-dawn-tail--glow{stroke:#ffbd49;stroke-width:13;opacity:.9;filter:blur(4px)}
+.trail-dawn-head{fill:#fff6cd;filter:drop-shadow(0 0 7px #ffbf53)}
+.trail-secret-star{
+  position:absolute;left:49.5%;top:44%;transform:translate(-50%,-50%);
+  display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
+  border:0;background:transparent;color:#f0c9ff;padding:0;cursor:pointer
+}
+.trail-secret-star svg{width:13px;height:13px;fill:currentColor;filter:drop-shadow(0 0 4px #d5a4ff);animation:trail-secret-twinkle 3.6s ease-in-out infinite}
+.trail-secret-star:hover svg,.trail-secret-star:focus-visible svg,.trail-secret-star[aria-expanded=true] svg{animation:none;opacity:1;color:#fff1fa}
+.trail-secret-star:focus-visible,.trail-mem-close:focus-visible{outline:2px solid #e8ccff;outline-offset:-2px}
+@keyframes trail-secret-twinkle{0%,100%{opacity:.53;transform:scale(.84)}48%{opacity:1;transform:scale(1.12)}}
+.trail-egg-kicker{margin:0 0 4px;font-size:11px;line-height:1.4;letter-spacing:.16em}
+.trail-dawn-note{
+  display:flex;align-items:center;gap:11px;margin-top:14px;padding:10px 12px;border:1px solid #927346;
+  border-radius:9px;background:linear-gradient(110deg,#392c22,#1e1b2a 85%);color:#fff1cb;font-size:14px
+}
+.trail-dawn-note p:nth-of-type(2){margin:0;line-height:1.6}
+.trail-dawn-note .trail-egg-kicker{color:#eec981}
+.trail-dawn-emblem{display:grid;place-items:center;width:28px;height:28px;flex:none;border:1px solid #927346;border-radius:50%;color:#ffe4a3}
+.trail-mem-note{
+  min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 8px 6px 12px;
+  border:1px solid #695188;border-radius:14px;background:linear-gradient(105deg,#29213d,#161b33);color:#f6eaff
+}
+.trail-mem-note .trail-egg-kicker{color:#e9bdf7}
+.trail-mem-quote{margin:0;font-size:13px;line-height:1.55}
+.trail-mem-portrait{display:block;width:60px;height:auto;filter:drop-shadow(0 0 7px #cc91fc55)}
+.trail-mem-credit{display:inline-flex;align-items:center;min-height:24px;font-size:11px;color:#d4b9ea;text-decoration:underline;text-underline-offset:2px}
+.trail-mem-credit:focus-visible{outline:2px solid #e8ccff;outline-offset:2px}
+.trail-mem-close{width:44px;height:44px;cursor:pointer;border:0;border-radius:9px;background:transparent;color:#f2d9fb;font-size:22px}
+.trail-mem-close:hover{background:#ffffff12}
+@media (max-width:400px){
+  .trail-mem-note{gap:7px;padding-inline:7px 3px}
+  .trail-mem-portrait{width:49px}
+}
+@media (prefers-reduced-motion:reduce){.trail-secret-star svg{animation:none}}
+
+.trail-dawn-clue{display:inline-flex;align-items:center;min-height:34px;margin-top:2px;color:#f0d6ff;font-size:12px;text-decoration:underline;text-underline-offset:.24em}
+.trail-dawn-clue:focus-visible{outline:2px solid #eed6ff;outline-offset:2px}
+.trail-secret-revealed::before{
+  content:"";position:absolute;inset:7px;border:1px solid #f2d6ff;border-radius:50%;pointer-events:none;
+  animation:trail-secret-arrival 1.05s ease-out both
+}
+@keyframes trail-secret-arrival{
+  0%{opacity:0;transform:scale(.2)}
+  30%{opacity:.9;box-shadow:0 0 10px #e6b3ff}
+  100%{opacity:0;transform:scale(1.5);box-shadow:0 0 17px #bfa3ff}
+}
+@media(prefers-reduced-motion:reduce){.trail-secret-revealed::before{animation:none;display:none}}

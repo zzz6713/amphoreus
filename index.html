@@ -1,215 +1,1003 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>翁法罗斯 · AMPHOREUS｜永恒之地</title>
-<meta name="description" content="翁法罗斯（Amphoreus）主题站：无限符号与星海之下，十二位黄金裔、他们的光锥，与永恒之地的故事。v1.0" />
-<meta name="theme-color" content="#05060d" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M20 22c-5 0-9 4-9 10s4 10 9 10c8 0 16-20 24-20 5 0 9 4 9 10s-4 10-9 10c-8 0-16-20-24-20z' fill='none' stroke='%23e8c98a' stroke-width='3'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="css/style.css" />
-</head>
-<body>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>
+  // Do not reopen the homepage at the previous reading position.
+  // Links with section anchors still use the browser's normal navigation.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted && (!location.hash || location.hash === '#top')) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
+  });
+</script>
+<title>翁法罗斯 · AMPHOREUS｜永恒之地</title>
+<meta name="description" content="翁法罗斯（Amphoreus）主题站：无限符号与星海之下，十二位黄金裔、他们的光锥，与永恒之地的故事。v1.1" />
+<meta name="theme-color" content="#05060d" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M20 22c-5 0-9 4-9 10s4 10 9 10c8 0 16-20 24-20 5 0 9 4 9 10s-4 10-9 10c-8 0-16-20-24-20z' fill='none' stroke='%23e8c98a' stroke-width='3'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/trail-map.css" />
+<link rel="stylesheet" href="css/mem-eternity.css" />
+<link rel="stylesheet" href="css/chronicle-reading.css" />
+<link rel="stylesheet" href="css/reading-route.css" />
+<link rel="stylesheet" href="css/titan-atlas.css" />
+<link rel="stylesheet" href="css/cyrene-epilogue.css" />
+</head>
+<body>
+
+<!-- 宇宙背景 -->
+<div class="aurora" aria-hidden="true"></div>
+<div class="hairline" aria-hidden="true"></div>
+<svg class="backdrop-infinity" viewBox="0 0 1200 520" aria-hidden="true">
+  <path d="M380 260C380 170 300 110 220 110S60 170 60 260s80 150 160 150c130 0 200-300 330-300 80 0 160 60 160 150s-80 150-160 150c-130 0-200-300-330-300z"
+        fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+</svg>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- 滚动进度 -->
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<!-- 导航 -->
+<header class="nav" id="nav">
+  <a class="nav-brand" href="#top">
+    <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M20 6C11 6 5 12 5 20s6 14 15 14c13 0 20-28 24-28 9 0 15 6 15 14s-6 14-15 14c-4 0-11-28-24-28z"/></svg>
+    <span>翁法罗斯</span><small aria-hidden="true">AMPHOREUS</small>
+  </a>
+  <nav class="nav-links">
+    <a href="#about">永恒之地</a>
+    <a href="#echoes">逐火编年史</a>
+    <a href="#heirs">十二黄金裔</a>
+    <a href="#lightcones">光锥</a>
+    <a href="#thirteen">第十三位</a>
+  </nav>
+  <span class="nav-register" aria-hidden="true">ΑΜΦΟΡΕΥΣ · 星海档案</span>
+</header>
+
+<!-- 首屏 -->
+<main id="top">
+<section class="hero hero-cinematic" aria-labelledby="heroTitle">
+  <div class="hero-art" aria-hidden="true">
+    <svg class="hero-chart" viewBox="0 0 1560 810" fill="none" aria-hidden="true">
+      <g stroke="#8b9efa">
+        <ellipse cx="840" cy="393" rx="706" ry="276" transform="rotate(-13 840 393)" opacity=".24"/>
+        <ellipse cx="850" cy="426" rx="637" ry="218" transform="rotate(12 850 426)" opacity=".18"/>
+        <ellipse cx="817" cy="431" rx="520" ry="205" transform="rotate(-20 817 431)" opacity=".22"/>
+        <ellipse cx="869" cy="419" rx="411" ry="165" transform="rotate(20 869 419)" opacity=".23"/>
+        <ellipse cx="838" cy="402" rx="288" ry="120" transform="rotate(-12 838 402)" opacity=".29"/>
+        <ellipse cx="840" cy="414" rx="345" ry="274" transform="rotate(28 840 414)" opacity=".13" stroke-dasharray="2 9"/>
+        <path d="M80 640 390 488 662 598 936 375 1283 481 1550 303M78 230 399 136 716 232 1090 161 1440 271M311 716 410 508 298 353 598 171 713 101" opacity=".19"/>
+      </g>
+      <g fill="#c1d8ff">
+        <circle cx="390" cy="488" r="2.4" opacity=".44"/><circle cx="662" cy="598" r="1.7" opacity=".44"/><circle cx="1283" cy="481" r="2.1" opacity=".48"/><circle cx="399" cy="136" r="2" opacity=".38"/><circle cx="1090" cy="161" r="1.9" opacity=".48"/><circle cx="598" cy="171" r="1.7" opacity=".42"/>
+      </g>
+    </svg>
+    <img class="infinity" src="assets/amphoreus-mobius.svg" width="1200" height="570" alt="" fetchpriority="high" />
+  </div>
+
+  <div class="hero-inner">
+    <p class="hero-kicker"><span class="hero-greek">ΑΙΩΝ</span><i aria-hidden="true"></i><span>CHRONICLE OF AMPHOREUS</span></p>
+    <p class="hero-era">黄金纪 · 逐火序章</p>
+    <h1 class="hero-title" id="heroTitle"><span class="hero-title-world">翁法罗斯</span> <span class="hero-title-heirs">黄金裔</span></h1>
+    <div class="hero-notes">
+      <p class="hero-quote">「泰坦自火中降生，三者开辟天地，三者编织命运，三者捏塑生命，三者引渡灾祸。」</p>
+      <a class="hero-index" href="#heirs"><span>ΧΡΥΣΟΣ</span><small>THE CHRYSOS HEIRS</small><b>十二火种 ↗</b></a>
+    </div>
+    <a class="scroll-cue" href="#about">
+      <small aria-hidden="true">ΕΙΣΟΔΟΣ</small><span>触碰永恒</span><i aria-hidden="true"></i><small aria-hidden="true">ENTER</small>
+    </a>
+  </div>
+</section>
+
+<!-- 简介 -->
+<section class="about" id="about" aria-labelledby="aboutTitle">
+  <div class="section-head reveal">
+    <div class="section-meta"><span class="section-greek">ΑΙΩΝ</span><span class="section-code">THE ETERNAL LAND</span></div>
+    <span class="section-tag">Ⅰ · 永恒之地</span>
+    <h2 id="aboutTitle">一个被深空藏起的世界</h2>
+    <p class="section-lead">在被黑潮吞没的世界里，黄金裔循着预言回收泰坦的火种。沿星图走过八站，看他们如何为翁法罗斯争取一个明天。</p>
+  </div>
+
+  <nav class="route-choices" aria-label="翁法罗斯阅读入口">
+    <a class="route-choice route-choice-main" href="#fire-map"><small>主线 · 3.0–3.7</small><strong>踏上逐火之旅 <span aria-hidden="true">↓</span></strong></a>
+    <a class="route-choice route-choice-side" href="#heirs"><small>档案 · 自由探索</small><strong>查阅人物档案 <span aria-hidden="true">↗</span></strong></a>
+  </nav>
+
+  <details class="world-notes"><summary>展开世界观背景 <span>黑潮、火种与三重命途</span></summary>
+  <div class="about-grid">
+    <article class="about-card reveal">
+      <h3>永夜与黑潮</h3>
+      <p>翁法罗斯曾有过黄金般繁荣的世代，直到黑潮自天外来袭。受染者扭曲、失智、失人，诸神亦逐一疯溃，世界沉入永夜。负世之泰坦刻法勒在神性将失之际献出火种，点亮黎明机器，为圣城奥赫玛留下一线永昼。</p>
+    </article>
+    <article class="about-card reveal">
+      <h3>黄金裔</h3>
+      <p>刻法勒留下神谕：十二位英雄将击落失神的泰坦、回收火种、填补神职。他们流淌着金色的神血，被称为「黄金裔」。若通过火种试炼，便能分得泰坦的力量，攫升为「半神」。</p>
+    </article>
+    <article class="about-card reveal">
+      <h3>逐火之旅</h3>
+      <p>十二位黄金裔自不同的城邦启程，在奥赫玛集结。他们背负各自的命运预言，穿过被黑潮吞没的废墟，走向创世涡心——那是十二火种归位之处，也是世界重新点燃的地方。</p>
+    </article>
+    <article class="about-card reveal">
+      <h3>记忆与轮回</h3>
+      <p>岁月之泰坦欧洛尼斯将浮黎唤作「天父」。岁月是记录翁法罗斯的书页，而有人一次次翻回上一页，发起名为「永劫回归」的死循环。故事由此重复，无数遍，直到有旅人敲响门扉。</p>
+    </article>
+  </div>
+
+  <div class="tri-path reveal">
+    <div class="tri-item" style="--c:#7fb2e8"><b>智识</b><span>求解世界的方程</span></div>
+    <div class="tri-item" style="--c:#b98fd6"><b>记忆</b><span>收藏不被遗忘的往昔</span></div>
+    <div class="tri-item" style="--c:#e08a6a"><b>毁灭</b><span>燃尽旧世，等待新生</span></div>
+  </div>
+  </details>
+</section>
+
+<!-- 逐火星图 -->
+<section class="trail-map" id="fire-map" aria-labelledby="fireMapTitle">
+  <div class="section-head">
+    <div class="section-meta"><span class="section-greek">ΑΣΤΡΑ</span><span class="section-code">THE FLAME-CHASE ATLAS</span></div>
+    <span class="section-tag">主线航线 · 3.0 至 3.7 · 含剧情剧透</span>
+    <h2 id="fireMapTitle">逐火星图</h2>
+    <p class="section-lead">沿着莫比乌斯环走过八站。从 3.0 出发，3.7 又接回最初的星点。</p>
+  </div>
+
+  <div class="trail-shell">
+    <div class="trail-stage">
+    <div class="trail-sky" id="trail-chooser" data-trail-controls hidden role="group" aria-label="选择故事节点">
+      <svg class="trail-chart" viewBox="0 0 640 360" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="trail-ribbon" x1="62" x2="575" y1="194" y2="133" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#a1e9ff"/><stop offset=".47" stop-color="#a5a2ff"/><stop offset=".62" stop-color="#e4baff"/><stop offset="1" stop-color="#ffda9b"/>
+          </linearGradient>
+          <linearGradient id="trail-completion" x1="252" x2="176" y1="115" y2="84" gradientUnits="userSpaceOnUse"><stop stop-color="#ffcee7"/><stop offset="1" stop-color="#9cdeff"/></linearGradient>
+          <radialGradient id="trail-cross-light"><stop stop-color="#eae4ff" stop-opacity=".36"/><stop offset="1" stop-color="#c5b4ff" stop-opacity="0"/></radialGradient>
+          <path id="trail-loop" d="M176 84 C120 68 62 105 67 170 C72 220 119 261 179 246 C236 232 275 206 320 166 C368 126 408 86 461 83 C527 78 573 116 573 166 C573 219 517 270 457 249 C420 238 388 218 354 194 C323 170 293 139 252 115 C229 101 201 91 176 84 Z" pathLength="1000"/>
+          <linearGradient id="trail-bridge-fade" x1="301" x2="341" y1="181" y2="147" gradientUnits="userSpaceOnUse"><stop stop-color="#181a31" stop-opacity="0"/><stop offset=".26" stop-color="#181a31"/><stop offset=".74" stop-color="#181a31"/><stop offset="1" stop-color="#181a31" stop-opacity="0"/></linearGradient>
+          <path id="trail-overpass" d="M301 181 C307 177 314 171 320 166 C326 161 334 154 341 147"/>
+        </defs>
+        <g class="trail-orbits"><ellipse cx="320" cy="166" rx="270" ry="122"/><ellipse cx="320" cy="166" rx="283" ry="136" stroke-dasharray="2 6"/><path d="M35 166h570M320 27v277"/></g>
+        <g class="trail-dust"><circle cx="110" cy="65" r="1.5"/><circle cx="99" cy="251" r="1.4"/><circle cx="267" cy="66" r="1"/><circle cx="296" cy="256" r="1.6"/><circle cx="395" cy="74" r="1.4"/><circle cx="545" cy="71" r="1.2"/><circle cx="522" cy="276" r="2"/><circle cx="375" cy="261" r="1.3"/></g>
+        <use href="#trail-loop" class="trail-loop-haze"/>
+        <use href="#trail-loop" class="trail-loop-ribbon"/>
+        <use href="#trail-loop" class="trail-loop-core"/>
+        <use href="#trail-loop" class="trail-loop-flow"/>
+        <use href="#trail-overpass" class="trail-bridge-shadow"/>
+        <use href="#trail-overpass" class="trail-loop-ribbon"/>
+        <use href="#trail-overpass" class="trail-loop-core"/>
+        <circle cx="320" cy="166" r="21" fill="url(#trail-cross-light)"/>
+        <path id="trail-return-line" class="trail-return" d="M252 115 C229 101 201 91 176 84"/>
+        <g class="trail-dawn-spark" hidden>
+          <use href="#trail-return-line" class="trail-dawn-tail trail-dawn-tail--glow"/>
+          <use href="#trail-return-line" class="trail-dawn-tail"/>
+          <circle class="trail-dawn-head" r="4"/>
+        </g>
+        <path class="trail-return-arrow" d="M223 105l-6-7 9-1"/>
+      </svg>
+      <span class="trail-caption" aria-hidden="true">AMPHOREUS / LOOP <b>3.7 ↻ 3.0</b></span>
+      <button type="button" class="trail-node" data-label="above" style="--x:27.5000%;--y:23.3333%;--accent:#9cd9ff" aria-controls="fire-dawn" aria-pressed="true">
+        <span class="trail-gem" aria-hidden="true"></span><span class="trail-marker"><small><span aria-hidden="true">01 / </span>3.0</small><strong>再创世的凯歌</strong></span>
+      </button>
+      <button type="button" class="trail-node" style="--x:10.4688%;--y:47.2222%;--accent:#f2d593" aria-controls="fire-crown" aria-pressed="false">
+        <span class="trail-gem" aria-hidden="true"></span><span class="trail-marker"><small><span aria-hidden="true">02 / </span>3.1</small><strong>门扉之启，王座之终</strong></span>
+      </button>
+      <button type="button" class="trail-node" style="--x:27.9688%;--y:68.3333%;--accent:#c8aeff" aria-controls="fire-bloom" aria-pressed="false">
+        <span class="trail-gem" aria-hidden="true"></span><span class="trail-marker"><small><span aria-hidden="true">03 / </span>3.2</small><strong>走过安眠地的花丛</strong></span>
+      </button>
+      <button type="button" class="trail-node" data-label="above" style="--x:72.0313%;--y:23.0556%;--accent:#a1e4d2" aria-controls="fire-sky" aria-pressed="false">
+        <span class="trail-gem" aria-hidden="true"></span><span class="trail-marker"><small><span aria-hidden="true">04 / </span>3.3</small><strong>在黎明升起时坠落</strong></span>
+      </button>
+      <button type="button" class="trail-node" style="--x:89.5313%;--y:46.1111%;--accent:#ffc5a8" aria-controls="fire-sun" aria-pressed="false">
+        <span class="trail-gem" aria-hidden="true"></span><span class="trail-marker"><small><span aria-hidden="true">05 / </span>3.4</small><strong>因为太阳将要毁伤</strong></span>
+      </button>
+      <button type="button" class="trail-node" style="--x:71.4063%;--y:69.1667%;--accent:#f3d891" aria-controls="fire-law" aria-pressed="false">
+        <span class="trail-gem" aria-hidden="true"></span><span class="trail-marker"><small><span aria-hidden="true">06 / </span>3.5</small><strong>英雄未死之前</strong></span>
+      </button>
+      <button type="button" class="trail-node" style="--x:55.3125%;--y:53.8889%;--accent:#c3c8ff" aria-controls="fire-night" aria-pressed="false">
+        <span class="trail-gem" aria-hidden="true"></span><span class="trail-marker"><small><span aria-hidden="true">07 / </span>3.6</small><strong>于长夜重返大地</strong></span>
+      </button>
+      <button type="button" class="trail-node" style="--x:39.3750%;--y:31.9444%;--accent:#ffdbef" aria-controls="fire-tomorrow" aria-pressed="false">
+        <span class="trail-gem" aria-hidden="true"></span><span class="trail-marker"><small><span aria-hidden="true">08 / </span>3.7</small><strong>成为昨日的明天</strong></span>
+      </button>
+      <button type="button" class="trail-secret-star" aria-label="查看星图交叠处的微光" aria-expanded="false" aria-controls="trail-mem-note" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.8 6.4 3.6 9.2 10 10-6.4.8-9.2 3.6-10 10C11.2 15.6 8.4 12.8 2 12c6.4-.8 9.2-3.6 10-10Z"/></svg>
+      </button>
+    </div>
+    <aside class="trail-mem-note" id="trail-mem-note" aria-label="星图里的迷迷" hidden>
+      <img class="trail-mem-portrait" src="assets/mem-official-expectant.png" alt="" width="144" height="144" decoding="async" />
+      <div><p class="trail-egg-kicker">迷迷 · 路过的星光</p><p class="trail-mem-quote">迷？你怎么找到这里的？先说好，迷迷可没有把星图折成蝴蝶结！</p>
+        <div class="trail-mem-links"><button type="button" class="eternity-entry" aria-haspopup="dialog" aria-controls="mem-eternity" hidden>进入一页永恒 <span aria-hidden="true">✧</span></button>
+        <a class="trail-mem-credit" href="https://bbs-static.miyoushe.com/static/2025/05/26/f5d7e4a146c20e07931373ac0c8de3cd_4471258405879077058.png" target="_blank" rel="noopener noreferrer" aria-label="查看米游社官方表情「迷迷 期待」">官方表情 ↗</a></div></div>
+      <button type="button" class="trail-mem-close" aria-label="收起迷迷的留言">×</button>
+    </aside>
+    </div>
+    <div class="trail-stories" data-trail-stories>
+      <article class="trail-story" id="fire-dawn" aria-labelledby="fireDawnTitle" style="--accent:#9cd9ff">
+        <p class="trail-step"><span>01</span> 初抵翁法罗斯 · 3.0</p>
+        <h3 id="fireDawnTitle">再创世的凯歌</h3>
+        <p class="trail-story-teaser">城门外的第一场战斗</p>
+        <p class="trail-story-copy">列车初抵奥赫玛，迎接开拓者的不是安稳的城门，而是尼卡多利的袭击。先记住城门内的那束光：逐火者想守住的，并不是一则预言，而是这座城里还在过日子的人。</p>
+        <div class="trail-dawn-note" hidden>
+          <span class="trail-dawn-emblem" aria-hidden="true">↻</span>
+          <div><p class="trail-egg-kicker">下一次黎明</p><p>这一次，你记得来时的路。</p><a class="trail-dawn-clue" href="#trail-chooser" hidden>光带的交叠处，好像有什么亮了。<span aria-hidden="true"> ✧</span></a></div>
+        </div>
+        <div class="trail-cast" role="group" aria-label="本章相关人物"><span aria-hidden="true">本章相关人物</span><a href="#heirs" data-archive-heir="aglaea">阿格莱雅</a><a href="#heirs" data-archive-heir="tribbie">缇宝</a></div>
+        <div class="trail-actions"><a href="#chronicle-3-0">展开 3.0 编年史 <span aria-hidden="true">↗</span></a></div>
+        <a class="trail-switch" href="#trail-chooser">返回星图 · 换一站 ↑</a>
+      </article>
+      <article class="trail-story" id="fire-crown" aria-labelledby="fireCrownTitle" style="--accent:#f2d593">
+        <p class="trail-step"><span>02</span> 纷争的火种 · 3.1</p>
+        <h3 id="fireCrownTitle">门扉之启，王座之终</h3>
+        <p class="trail-story-teaser">王储为什么迟疑？</p>
+        <p class="trail-story-copy">白厄脱离试炼后，继承纷争神权的重担落到了万敌身上。故人盼他带着火种称王还乡，但成为故乡想要的王，和守住故乡的人，并不总是同一回事。</p>
+        <div class="trail-cast" role="group" aria-label="本章相关人物"><span aria-hidden="true">本章相关人物</span><a href="#heirs" data-archive-heir="mydei">万敌</a><a href="#heirs" data-archive-heir="phainon">白厄</a></div>
+        <div class="trail-actions"><a href="#chronicle-3-1">展开 3.1 编年史 <span aria-hidden="true">↗</span></a><a href="#chronicle-kremnos">读悬锋城档案 <span aria-hidden="true">↗</span></a></div>
+        <a class="trail-switch" href="#trail-chooser">返回星图 · 换一站 ↑</a>
+      </article>
+      <article class="trail-story" id="fire-bloom" aria-labelledby="fireBloomTitle" style="--accent:#c8aeff">
+        <p class="trail-step"><span>03</span> 死亡的代价 · 3.2</p>
+        <h3 id="fireBloomTitle">走过安眠地的花丛</h3>
+        <p class="trail-story-copy">岁月试炼让开拓者不得不面对自己的生死，遐蝶则走向冥界。这一站问的不是如何战胜死亡，而是：如果能替另一个人取回未来，谁来承受代价？</p>
+        <div class="trail-cast" role="group" aria-label="本章相关人物"><span aria-hidden="true">本章相关人物</span><a href="#heirs" data-archive-heir="castorice">遐蝶</a><a href="#heirs" data-archive-heir="anaxa">那刻夏</a></div>
+        <div class="trail-actions"><a href="#chronicle-3-2">展开 3.2 编年史 <span aria-hidden="true">↗</span></a><a href="#lightcones">前往光锥长廊 <span aria-hidden="true">↗</span></a><a href="https://hsr.hoyoverse.com/en-us/news/155274?type=news_all" target="_blank" rel="noopener noreferrer">官方版本资料 <span aria-hidden="true">↗</span></a></div>
+        <a class="trail-switch" href="#trail-chooser">返回星图 · 换一站 ↑</a>
+      </article>
+      <article class="trail-story" id="fire-sky" aria-labelledby="fire-sky-title" style="--accent:#a1e4d2">
+        <p class="trail-step"><span>04</span> 天空的试炼 · 3.3</p>
+        <h3 id="fire-sky-title">在黎明升起时坠落</h3>
+        <p class="trail-story-teaser">黎明将临，为什么还要向天空出发？</p>
+        <p class="trail-story-copy">城中的危机尚未平息，风堇与同伴又得迎战天空泰坦。这一站可以顺着两条线读：地面的人在守住什么，踏上天空的人又想夺回什么？两条线最后都指向同一个清晨。</p>
+        <div class="trail-cast" role="group" aria-label="本章相关人物"><span aria-hidden="true">本章相关人物</span><a href="#heirs" data-archive-heir="hyacine">风堇</a><a href="#heirs" data-archive-heir="cipher">赛飞儿</a></div>
+        <div class="trail-actions"><a href="#chronicle-3-3">展开 3.3 编年史 <span aria-hidden="true">↗</span></a><a href="https://www.hoyoverse.com/en-us/news/155941" target="_blank" rel="noopener noreferrer">官方版本资料 <span aria-hidden="true">↗</span></a></div>
+        <a class="trail-switch" href="#trail-chooser">返回星图 · 换一站 ↑</a>
+      </article>
+      <article class="trail-story" id="fire-sun" aria-labelledby="fire-sun-title" style="--accent:#ffc5a8">
+        <p class="trail-step"><span>05</span> 白厄的回忆 · 3.4</p>
+        <h3 id="fire-sun-title">因为太阳将要毁伤</h3>
+        <p class="trail-story-teaser">为什么要从白厄的童年读起？</p>
+        <p class="trail-story-copy">故事从眼前的逐火之旅退回白厄的过去。记住这个顺序：先看他曾经想守住什么，再看他知道循环的真相之后，为什么仍要走向那个迟迟没有到来的黎明。</p>
+        <div class="trail-cast" role="group" aria-label="本章相关人物"><span aria-hidden="true">本章相关人物</span><a href="#heirs" data-archive-heir="phainon">白厄</a><a href="#thirteen" data-archive-heir="cyrene">昔涟</a></div>
+        <div class="trail-actions"><a href="#chronicle-3-4">展开 3.4 编年史 <span aria-hidden="true">↗</span></a><a href="https://hsr.hoyoverse.com/en-us/news/157441" target="_blank" rel="noopener noreferrer">官方版本资料 <span aria-hidden="true">↗</span></a></div>
+        <a class="trail-switch" href="#trail-chooser">返回星图 · 换一站 ↑</a>
+      </article>
+      <article class="trail-story" id="fire-law" aria-labelledby="fire-law-title" style="--accent:#f3d891">
+        <p class="trail-step"><span>06</span> 律法与再创世 · 3.5</p>
+        <h3 id="fire-law-title">英雄未死之前</h3>
+        <p class="trail-story-teaser">改写火种，要付出什么代价？</p>
+        <p class="trail-story-copy">开拓者与昔涟不再只问怎样走完预言里的路，而是试着借律法的力量改变路的终点。读到刻律德菈时，不妨想想：如果规则本身会把人送回原点，谁能改写它，又由谁承担后果？</p>
+        <div class="trail-cast" role="group" aria-label="本章相关人物"><span aria-hidden="true">本章相关人物</span><a href="#heirs" data-archive-heir="cerydra">刻律德菈</a><a href="#heirs" data-archive-heir="hysilens">海瑟音</a></div>
+        <div class="trail-actions"><a href="#chronicle-3-5">展开 3.5 编年史 <span aria-hidden="true">↗</span></a><a href="https://www.hoyoverse.com/zh-tw/news/158568" target="_blank" rel="noopener noreferrer">官方版本资料 <span aria-hidden="true">↗</span></a></div>
+        <a class="trail-switch" href="#trail-chooser">返回星图 · 换一站 ↑</a>
+      </article>
+      <article class="trail-story" id="fire-night" aria-labelledby="fire-night-title" style="--accent:#c3c8ff">
+        <p class="trail-step"><span>07</span> 记忆与归途 · 3.6</p>
+        <h3 id="fire-night-title">于长夜重返大地</h3>
+        <p class="trail-story-teaser">谁能替三月七决定该留下什么？</p>
+        <p class="trail-story-copy">长夜月的出现把三月七的记忆推到台前，丹恒则踏上自己的归途。两人的线索可以对照着读：有人要守住记忆中的自己，有人要从记忆之外找到同伴。</p>
+        <div class="trail-cast" role="group" aria-label="本章相关人物"><span aria-hidden="true">本章相关人物</span><a href="#heirs" data-archive-heir="evernight">长夜月</a><a href="#heirs" data-archive-heir="danheng">丹恒·腾荒</a></div>
+        <div class="trail-actions"><a href="#chronicle-3-6">展开 3.6 编年史 <span aria-hidden="true">↗</span></a><a href="https://www.hoyolab.com/article/41071784" target="_blank" rel="noopener noreferrer">官方版本资料 <span aria-hidden="true">↗</span></a></div>
+        <a class="trail-switch" href="#trail-chooser">返回星图 · 换一站 ↑</a>
+      </article>
+      <article class="trail-story" id="fire-tomorrow" aria-labelledby="fire-tomorrow-title" style="--accent:#ffdbef">
+        <p class="trail-step"><span>08</span> 世界尽头的赴约 · 3.7</p>
+        <h3 id="fire-tomorrow-title">成为昨日的明天</h3>
+        <p class="trail-story-teaser">当昨日终于有了明天</p>
+        <p class="trail-story-copy">星穹列车与黄金裔并肩迎战铁墓，昔涟也走向自己的约定。读到终章，再回想奥赫玛城门外的那一战：从守住一座城，到为整个翁法罗斯争取明天，逐火之旅终于回到了它最初的问题。</p>
+        <div class="trail-cast" role="group" aria-label="本章相关人物"><span aria-hidden="true">本章相关人物</span><a href="#thirteen" data-archive-heir="cyrene">昔涟</a><a href="#heirs" data-archive-heir="phainon">白厄</a></div>
+        <div class="trail-actions"><a href="#chronicle-3-7">展开 3.7 编年史 <span aria-hidden="true">↗</span></a><a href="https://www.hoyoverse.com/en-us/news/160640" target="_blank" rel="noopener noreferrer">官方版本资料 <span aria-hidden="true">↗</span></a><a class="route-epilogue" href="#thirteen">前往昔涟的尾声 <span aria-hidden="true">↗</span></a><a class="trail-restart" href="#fire-dawn">循环回到 3.0 <span aria-hidden="true">↻</span></a></div>
+        <a class="trail-switch" href="#trail-chooser">返回星图 · 换一站 ↑</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 回声纪事 -->
+<section class="echoArchive about" id="echoes" aria-labelledby="echoTitle">
+  <div class="section-head reveal">
+    <h2 id="echoTitle">逐火编年史</h2>
+    <p class="section-lead">从初抵奥赫玛到世界尽头，八章各有导读、人物线索和任务索引。按版本进入，展开可见该章剧情。</p>
+  </div>
+  <nav class="chronicle-jump" aria-label="按版本跳到编年史章节">
+    <a href="#chronicle-3-0" aria-label="跳到 3.0 编年史">3.0</a>
+    <a href="#chronicle-3-1" aria-label="跳到 3.1 编年史">3.1</a>
+    <a href="#chronicle-3-2" aria-label="跳到 3.2 编年史">3.2</a>
+    <a href="#chronicle-3-3" aria-label="跳到 3.3 编年史">3.3</a>
+    <a href="#chronicle-3-4" aria-label="跳到 3.4 编年史">3.4</a>
+    <a href="#chronicle-3-5" aria-label="跳到 3.5 编年史">3.5</a>
+    <a href="#chronicle-3-6" aria-label="跳到 3.6 编年史">3.6</a>
+    <a href="#chronicle-3-7" aria-label="跳到 3.7 编年史">3.7</a>
+  </nav>
+  <div class="echoArchive-grid">
+    <details class="echoArchive-entry" id="chronicle-3-0">
+      <summary><span class="echoArchive-index">3.0</span><span>落木逐火英雄纪<small>城门外的第一场战斗</small></span></summary>
+      <div class="echoArchive-body"><p>开拓者与丹恒抵达翁法罗斯，结识黄金裔；奥赫玛遭尼卡多利袭击。</p>
+        <div class="chronicle-links"><a href="https://wiki.biligame.com/sr/%E9%93%B6%E8%BE%87%E5%95%8A%EF%BC%8C%E8%BF%85%E8%B5%B4%E9%82%A3%E9%BB%91%E8%89%B2%E5%A4%A7%E5%9C%B0" target="_blank" rel="noopener">任务原文 · 银辇啊，迅赴那黑色大地 ↗</a>
+          <a class="echoArchive-cue" href="https://music.apple.com/us/song/1851939300" target="_blank" rel="noopener noreferrer">♪ 听《打碎神的冠冕》 ↗</a>
+        </div>
+        <div class="chronicle-reading"><h3>从城门开始</h3><p>别急着记住所有神名。初到奥赫玛，阿格莱雅让陌生的旅人看到城里的人如何生活；尼卡多利的袭击，则让人明白这座城为何不能熄灯。</p><p>从初见阿格莱雅到追查悬锋城，把「守城」和「寻找火种」分开看：前者说的是眼下要保护谁，后者才是整段旅程要走向哪里。开拓者还在这段旅程里遇见了叫声像「迷迷」的忆灵；那时，它的来历还是个谜。</p></div>
+        <div class="chronicle-cast" role="group" aria-label="本章相关人物"><a href="#heirs" data-archive-heir="aglaea">阿格莱雅</a><a href="#heirs" data-archive-heir="tribbie">缇宝</a></div>
+        <details class="chronicle-task-index route-place" id="place-aglaea" data-route="aglaea" data-place="奥赫玛 · 云石市集">
+          <summary>阿格莱雅 · 奥赫玛 · 云石市集</summary><h4>金丝的另一端</h4><p>阿格莱雅怎样照看一座城？跟着衣匠的情报在云石市集查探异常，再回看她与初来者的交谈，便能体会她为何如此在意消息落到谁手里。</p>
+          <div class="chronicle-cast"><a href="#heirs" data-archive-heir="aglaea">返回阿格莱雅档案</a><a href="https://wiki.biligame.com/sr/金缕荡污浊" target="_blank" rel="noopener noreferrer">读《金缕荡污浊》 ↗</a></div>
+        </details>
+        <details class="chronicle-task-index"><summary>任务索引 · 10 项</summary><ol><li><a href="https://wiki.biligame.com/sr/银辇啊，迅赴那黑色大地" target="_blank" rel="noopener noreferrer">银辇啊，迅赴那黑色大地</a></li><li><a href="https://wiki.biligame.com/sr/远客啊，请聆听此世祈祷" target="_blank" rel="noopener noreferrer">远客啊，请聆听此世祈祷</a></li><li><a href="https://wiki.biligame.com/sr/晚星啊，莫让我长夜独卧" target="_blank" rel="noopener noreferrer">晚星啊，莫让我长夜独卧</a></li><li><a href="https://wiki.biligame.com/sr/荒墟啊，可曾记旧日荣光" target="_blank" rel="noopener noreferrer">荒墟啊，可曾记旧日荣光</a></li><li><a href="https://wiki.biligame.com/sr/夜帷啊，轻遮那静默过往" target="_blank" rel="noopener noreferrer">夜帷啊，轻遮那静默过往</a></li><li><a href="https://wiki.biligame.com/sr/悬锋啊，请涤去你的血锈•上" target="_blank" rel="noopener noreferrer">悬锋啊，请涤去你的血锈•上</a></li><li><a href="https://wiki.biligame.com/sr/金缕荡污浊" target="_blank" rel="noopener noreferrer">金缕荡污浊</a></li><li><a href="https://wiki.biligame.com/sr/悬锋啊，请涤去你的血锈•下" target="_blank" rel="noopener noreferrer">悬锋啊，请涤去你的血锈•下</a></li><li><a href="https://wiki.biligame.com/sr/魔女的科学剩宴" target="_blank" rel="noopener noreferrer">魔女的科学剩宴</a></li><li><a href="https://wiki.biligame.com/sr/英雄啊，且握住那枚火种" target="_blank" rel="noopener noreferrer">英雄啊，且握住那枚火种</a></li></ol><p class="chronicle-task-source">任务档案来自<a href="https://wiki.biligame.com/sr/落木逐火英雄纪" target="_blank" rel="noopener noreferrer">社区整理的章节目录 ↗</a>。</p></details>
+        <nav class="chronicle-siblings" aria-label="3.0 相关阅读"><a href="#fire-dawn">回到本章星点</a><a href="#chronicle-3-1">3.1 →</a><a href="https://hsr.hoyoverse.com/en-us/news/127987" target="_blank" rel="noopener noreferrer">官方版本资料 ↗</a></nav>
+      </div>
+    </details>
+    <details class="echoArchive-entry" id="chronicle-3-1">
+      <summary><span class="echoArchive-index">3.1</span><span>门扉之启，王座之终<small>王储为何迟疑？</small></span></summary>
+      <div class="echoArchive-body"><p>白厄在「纷争」试炼中受困。众人将他救出后，继承尼卡多利神权的重担落到了万敌身上。老将克拉特鲁斯盼他接过火种、称王还乡；对这位悬锋王储来说，故乡的期盼也正是他最难面对的事。</p>
+        <div class="chronicle-links"><button type="button" data-mydei>人物档案 · 万敌</button><a href="#chronicle-kremnos">前往悬锋城 ↓</a></div>
+        <aside class="chronicle-place" id="chronicle-kremnos" data-route="mydei" data-place="悬锋城" tabindex="-1" aria-labelledby="kremnos-title">
+          <h3 id="kremnos-title">悬锋城</h3><p>万敌的故乡。早在第一章，开拓者便随同伴踏入悬锋城的往世，寻找破解纷争泰坦不死神躯的办法。到了第二章，同一座城成了万敌必须回答的问题：当故人盼他以王的身份归来，他要怎样面对自己的子民？</p>
+          <a href="https://wiki.biligame.com/sr/悬锋啊，请涤去你的血锈•上" target="_blank" rel="noopener">重读初访悬锋城 ↗</a>
+        </aside>
+        <div class="chronicle-links"><a href="https://wiki.biligame.com/sr/%E8%8D%A3%E8%80%80%E5%95%8A%EF%BC%8C%E4%B8%8D%E5%BF%8D%E5%8D%92%E9%A5%AE%E7%9A%84%E9%B8%A9%E9%85%92" target="_blank" rel="noopener">任务原文 · 荣耀啊，不忍卒饮的鸩酒 ↗</a>
+          <a class="echoArchive-cue" href="https://music.apple.com/us/song/1851939025" target="_blank" rel="noopener noreferrer">♪ 听《黄金色祝愿》 ↗</a>
+        </div>
+        <div class="chronicle-reading"><h3>神权之外，还有故乡</h3><p>白厄的试炼失利，让纷争火种的归属重新落到众人面前。万敌面对的却不只是一场试炼：若按故人的期望回乡，他也得回答自己愿不愿重新站上王座。</p><p>把克拉特鲁斯想要的归来，与万敌自己能接受的归来并排读。上一章探索的是悬锋城留下的旧痕，这一章问的是旧痕会把活人推向哪里。</p></div>
+        <div class="chronicle-cast" role="group" aria-label="本章相关人物"><a href="#heirs" data-archive-heir="phainon">白厄</a></div>
+        <details class="chronicle-task-index route-place" id="place-tribbie" data-route="tribbie" data-place="雅努萨波利斯">
+          <summary>缇宝 · 雅努萨波利斯</summary><h4>走进信使的梦</h4><p>在奥赫玛，旅人先认识了传递预言的信使。这一次，从缇宝的梦回望门径圣城，听她和姐妹们的往事，再读她们口中的「我们」。</p>
+          <div class="chronicle-cast"><a href="#heirs" data-archive-heir="tribbie">返回缇宝档案</a><a href="https://wiki.biligame.com/sr/门扉啊，叩声仍激荡梦中" target="_blank" rel="noopener noreferrer">读《门扉啊，叩声仍激荡梦中》 ↗</a></div>
+        </details>
+        <details class="chronicle-task-index"><summary>任务索引 · 9 项</summary><ol><li><a href="https://wiki.biligame.com/sr/纷争啊，伐清湮途的悼惧" target="_blank" rel="noopener noreferrer">纷争啊，伐清湮途的悼惧</a></li><li><a href="https://wiki.biligame.com/sr/荣耀啊，不忍卒饮的鸩酒" target="_blank" rel="noopener noreferrer">荣耀啊，不忍卒饮的鸩酒</a></li><li><a href="https://wiki.biligame.com/sr/谧林啊，寤思者缘何失语" target="_blank" rel="noopener noreferrer">谧林啊，寤思者缘何失语</a></li><li><a href="https://wiki.biligame.com/sr/悲音啊，莫让生者空垂涕" target="_blank" rel="noopener noreferrer">悲音啊，莫让生者空垂涕</a></li><li><a href="https://wiki.biligame.com/sr/旧忆啊，热雾中显隐扑朔" target="_blank" rel="noopener noreferrer">旧忆啊，热雾中显隐扑朔</a></li><li><a href="https://wiki.biligame.com/sr/门扉啊，叩声仍激荡梦中" target="_blank" rel="noopener noreferrer">门扉啊，叩声仍激荡梦中</a></li><li><a href="https://wiki.biligame.com/sr/仇寇啊，且领受金血烧灼" target="_blank" rel="noopener noreferrer">仇寇啊，且领受金血烧灼</a></li><li><a href="https://wiki.biligame.com/sr/王座啊，终了那数载索寞" target="_blank" rel="noopener noreferrer">王座啊，终了那数载索寞</a></li><li><a href="https://wiki.biligame.com/sr/来路啊，请再度显映往履" target="_blank" rel="noopener noreferrer">来路啊，请再度显映往履</a></li></ol><p class="chronicle-task-source">任务档案来自<a href="https://wiki.biligame.com/sr/门扉之启，王座之终" target="_blank" rel="noopener noreferrer">社区整理的章节目录 ↗</a>。</p></details>
+        <nav class="chronicle-siblings" aria-label="3.1 相关阅读"><a href="#chronicle-3-0">← 3.0</a><a href="#fire-crown">回到本章星点</a><a href="#chronicle-3-2">3.2 →</a><a href="https://hsr.hoyoverse.com/en-us/news/154368" target="_blank" rel="noopener noreferrer">官方版本资料 ↗</a></nav>
+      </div>
+    </details>
+    <details class="echoArchive-entry" id="chronicle-3-2">
+      <summary><span class="echoArchive-index">3.2</span><span>走过安眠地的花丛<small>谁能替一个人取回未来？</small></span></summary>
+      <div class="echoArchive-body"><p>开拓者在岁月试炼中发现自己的生死困境，遐蝶的冥界之行揭开死亡权能的代价。</p>
+        <div class="chronicle-links"><a href="https://wiki.biligame.com/sr/%E7%BA%BA%E9%94%A4%E5%95%8A%EF%BC%8C%E9%9A%BE%E7%BA%B4%E5%B2%81%E6%9C%88%E7%9A%84%E7%BB%8F%E7%BA%AC" target="_blank" rel="noopener">任务原文 · 纺锤啊，难纴岁月的经纬 ↗</a>
+        </div>
+        <div class="chronicle-reading"><h3>把死亡和告别分开读</h3><p>开拓者与遐蝶踏向冥界时，生死不再只是火种的能力名称。遐蝶要面对的是：让别人重新走回生者的世界，是否意味着自己必须留下。</p><p>同章里的那刻夏代表另一条观看路径。他追问的是怎样判断真相；遐蝶面对的则是，即使知道了真相，仍要作出什么选择。</p></div>
+        <div class="chronicle-cast" role="group" aria-label="本章相关人物"><a href="#heirs" data-archive-heir="castorice">遐蝶</a><a href="#heirs" data-archive-heir="anaxa">那刻夏</a></div>
+        <details class="chronicle-task-index route-place" id="place-castorice" data-route="castorice" data-place="斯缇科西亚 · 冥河">
+          <summary>遐蝶 · 斯缇科西亚 · 冥河</summary><h4>谁来送别引渡者</h4><p>沿龙骸古城的线索走向冥河。遐蝶陪开拓者穿过生死边界，到了该离开的时候，两人却要走向不同的岸。</p>
+          <div class="chronicle-cast"><a href="#heirs" data-archive-heir="castorice">返回遐蝶档案</a><a href="https://wiki.biligame.com/sr/摇船啊，请载我横渡冥流" target="_blank" rel="noopener noreferrer">读《摇船啊，请载我横渡冥流》 ↗</a></div>
+        </details>
+        <details class="chronicle-task-index route-place" id="place-anaxa" data-route="anaxa" data-place="神悟树庭">
+          <summary>那刻夏 · 神悟树庭</summary><h4>学者留下的证据</h4><p>跟着那刻夏的研究追查黑潮怪物。把树庭中可以查验的痕迹带到议厅，再读他关于泰坦与人的论辩，便看得见他的质疑从何而来。</p>
+          <div class="chronicle-cast"><a href="#heirs" data-archive-heir="anaxa">返回那刻夏档案</a><a href="https://wiki.biligame.com/sr/莎草啊，抽绎渎神者所想" target="_blank" rel="noopener noreferrer">读《莎草啊，抽绎渎神者所想》 ↗</a></div>
+        </details>
+        <details class="chronicle-task-index"><summary>任务索引 · 10 项</summary><ol><li><a href="https://wiki.biligame.com/sr/纺锤啊，难纴岁月的经纬" target="_blank" rel="noopener noreferrer">纺锤啊，难纴岁月的经纬</a></li><li><a href="https://wiki.biligame.com/sr/橄榄啊，请掷向议厅之主" target="_blank" rel="noopener noreferrer">橄榄啊，请掷向议厅之主</a></li><li><a href="https://wiki.biligame.com/sr/莎草啊，抽绎渎神者所想" target="_blank" rel="noopener noreferrer">莎草啊，抽绎渎神者所想</a></li><li><a href="https://wiki.biligame.com/sr/争辩啊，代长矛分庭抗礼" target="_blank" rel="noopener noreferrer">争辩啊，代长矛分庭抗礼</a></li><li><a href="https://wiki.biligame.com/sr/断梦啊，从夙世捎来启迪" target="_blank" rel="noopener noreferrer">断梦啊，从夙世捎来启迪</a></li><li><a href="https://wiki.biligame.com/sr/行者啊，向冥河解缆起航" target="_blank" rel="noopener noreferrer">行者啊，向冥河解缆起航</a></li><li><a href="https://wiki.biligame.com/sr/摇船啊，请载我横渡冥流" target="_blank" rel="noopener noreferrer">摇船啊，请载我横渡冥流</a></li><li><a href="https://wiki.biligame.com/sr/公民啊，倾听那汹涌潮声" target="_blank" rel="noopener noreferrer">公民啊，倾听那汹涌潮声</a></li><li><a href="https://wiki.biligame.com/sr/学者啊，于真理门前再会" target="_blank" rel="noopener noreferrer">学者啊，于真理门前再会</a></li><li><a href="https://wiki.biligame.com/sr/魔女的镜中回天" target="_blank" rel="noopener noreferrer">魔女的镜中回天</a></li></ol><p class="chronicle-task-source">任务档案来自<a href="https://wiki.biligame.com/sr/走过安眠地的花丛" target="_blank" rel="noopener noreferrer">社区整理的章节目录 ↗</a>。</p></details>
+        <nav class="chronicle-siblings" aria-label="3.2 相关阅读"><a href="#chronicle-3-1">← 3.1</a><a href="#fire-bloom">回到本章星点</a><a href="#chronicle-3-3">3.3 →</a><a href="https://hsr.hoyoverse.com/en-us/news/155274?type=news_all" target="_blank" rel="noopener noreferrer">官方版本资料 ↗</a></nav>
+      </div>
+    </details>
+    <details class="echoArchive-entry" id="chronicle-3-3">
+      <summary><span class="echoArchive-index">3.3</span><span>在黎明升起时坠落<small>黎明前的两场伏击</small></span></summary>
+      <div class="echoArchive-body"><p>树庭的刺杀与元老院的行动交织，开拓者和丹恒分头追查危机。</p>
+        <div class="chronicle-links"><a href="https://wiki.biligame.com/sr/%E6%98%9F%E7%A9%BA%E5%95%8A%EF%BC%8C%E4%B8%BA%E7%BA%B7%E4%B9%B1%E5%8D%83%E5%BF%B5%E6%BF%AF%E6%B4%97" target="_blank" rel="noopener">任务原文 · 星空啊，为纷乱千念濯洗 ↗</a>
+        </div>
+        <div class="chronicle-reading"><h3>地面和天空是两条线</h3><p>地面上，树庭与元老院的风波仍在发酵；另一边，风堇与同伴向天空泰坦的试炼前进。别把这章只当成一场大战：它一边收紧城里的危机，一边把逐火推到必须向上走的时刻。</p><p>可以先从风堇的视角看天空试炼，再回来看仍在地面奔走的人。所谓黎明，并不是所有人都能在同一处亲眼见到。</p></div>
+        <div class="chronicle-cast" role="group" aria-label="本章相关人物"><a href="#heirs" data-archive-heir="hyacine">风堇</a><a href="#heirs" data-archive-heir="cipher">赛飞儿</a></div>
+        <details class="chronicle-task-index route-place" id="place-hyacine" data-route="hyacine" data-place="晨昏之眼">
+          <summary>风堇 · 晨昏之眼</summary><h4>医师为何望向天空</h4><p>从穹顶关塞进入晨昏之眼，循浑象仪留下的天象读回往事。风堇平日救治的是眼前的病人，这一次，她面对的是整片天空。</p>
+          <div class="chronicle-cast"><a href="#heirs" data-archive-heir="hyacine">返回风堇档案</a><a href="https://wiki.biligame.com/sr/诗者啊，从我处诉说天空•上" target="_blank" rel="noopener noreferrer">读《诗者啊，从我处诉说天空•上》 ↗</a></div>
+        </details>
+        <details class="chronicle-task-index route-place" id="place-cipher" data-route="cipher" data-place="斯缇科西亚 · 龙骸古城">
+          <summary>赛飞儿 · 斯缇科西亚 · 龙骸古城</summary><h4>循着谎言留下的痕迹</h4><p>沿龙骸古城的石板重读赛飞儿的故事。可以把这一章和初次听见黎明机器传说时的印象放在一起：她究竟想让城里的人相信什么？</p>
+          <div class="chronicle-cast"><a href="#heirs" data-archive-heir="cipher">返回赛飞儿档案</a><a href="https://wiki.biligame.com/sr/石板啊，为何罔闻那灯影" target="_blank" rel="noopener noreferrer">读《石板啊，为何罔闻那灯影》 ↗</a></div>
+        </details>
+        <details class="chronicle-task-index"><summary>任务索引 · 9 项</summary><ol><li><a href="https://wiki.biligame.com/sr/星空啊，为纷乱千念濯洗" target="_blank" rel="noopener noreferrer">星空啊，为纷乱千念濯洗</a></li><li><a href="https://wiki.biligame.com/sr/书卷啊，可曾令锋刃回眸" target="_blank" rel="noopener noreferrer">书卷啊，可曾令锋刃回眸</a></li><li><a href="https://wiki.biligame.com/sr/宝箱啊，兀自承装下前尘" target="_blank" rel="noopener noreferrer">宝箱啊，兀自承装下前尘</a></li><li><a href="https://wiki.biligame.com/sr/金丝啊，请喻救世者谶语" target="_blank" rel="noopener noreferrer">金丝啊，请喻救世者谶语</a></li><li><a href="https://wiki.biligame.com/sr/识院啊，悠扬间评定今昔" target="_blank" rel="noopener noreferrer">识院啊，悠扬间评定今昔</a></li><li><a href="https://wiki.biligame.com/sr/诗者啊，从我处诉说天空•上" target="_blank" rel="noopener noreferrer">诗者啊，从我处诉说天空•上</a></li><li><a href="https://wiki.biligame.com/sr/诗者啊，从我处诉说天空•下" target="_blank" rel="noopener noreferrer">诗者啊，从我处诉说天空•下</a></li><li><a href="https://wiki.biligame.com/sr/石板啊，为何罔闻那灯影" target="_blank" rel="noopener noreferrer">石板啊，为何罔闻那灯影</a></li><li><a href="https://wiki.biligame.com/sr/黎明啊，执耀于全世之终" target="_blank" rel="noopener noreferrer">黎明啊，执耀于全世之终</a></li></ol><p class="chronicle-task-source">任务档案来自<a href="https://wiki.biligame.com/sr/在黎明升起时坠落" target="_blank" rel="noopener noreferrer">社区整理的章节目录 ↗</a>。</p></details>
+        <nav class="chronicle-siblings" aria-label="3.3 相关阅读"><a href="#chronicle-3-2">← 3.2</a><a href="#fire-sky">回到本章星点</a><a href="#chronicle-3-4">3.4 →</a><a href="https://www.hoyoverse.com/en-us/news/155941" target="_blank" rel="noopener noreferrer">官方版本资料 ↗</a></nav>
+      </div>
+    </details>
+    <details class="echoArchive-entry" id="chronicle-3-4">
+      <summary><span class="echoArchive-index">3.4</span><span>因为太阳将要毁伤<small>从白厄的童年重读预言</small></span></summary>
+      <div class="echoArchive-body"><p>白厄的回忆揭示逐火之旅与反复演算的关系，以及翁法罗斯和铁墓之间的联系。</p>
+        <div class="chronicle-links"><a href="https://wiki.biligame.com/sr/%E8%8B%B1%E9%9B%84%E5%95%8A%EF%BC%8C%E5%85%91%E7%8E%B0%E9%82%A3%E6%9F%93%E8%A1%80%E7%9A%84%E5%86%80%E6%9C%9B" target="_blank" rel="noopener">任务原文 · 英雄啊，兑现那染血的冀望 ↗</a>
+          <a class="echoArchive-cue" href="https://music.apple.com/us/song/1851939292" target="_blank" rel="noopener noreferrer">♪ 听《深爱的世界》 ↗</a>
+        </div>
+        <div class="chronicle-reading"><h3>先看白厄，再谈循环</h3><p>这一章先把镜头交还给白厄的过去。故乡、同行者和反复走过的路，把此前看似单向推进的逐火之旅，变成需要从头再读的故事。</p><p>知道世界受到反复演算后，预言不再只是终点的提示。回头看白厄沿途的选择，会发现本章真正的问题不是他能否再走一次，而是为什么还愿意再走。</p></div>
+        <div class="chronicle-cast" role="group" aria-label="本章相关人物"><a href="#heirs" data-archive-heir="phainon">白厄</a><a href="#thirteen" data-archive-heir="cyrene">昔涟</a></div>
+        <details class="chronicle-task-index route-place" id="place-phainon" data-route="phainon" data-place="哀丽秘榭">
+          <summary>白厄 · 哀丽秘榭</summary><h4>英雄也有归处</h4><p>先回到白厄还是村中少年时的家乡，再看他走向火种。哀丽秘榭里的熟人和日常，让后来反复出现的「救世」有了具体的面孔。</p>
+          <div class="chronicle-cast"><a href="#heirs" data-archive-heir="phainon">返回白厄档案</a><a href="https://wiki.biligame.com/sr/英雄啊，回返那安宁的家乡" target="_blank" rel="noopener noreferrer">读《英雄啊，回返那安宁的家乡》 ↗</a></div>
+        </details>
+        <details class="chronicle-task-index"><summary>任务索引 · 6 项</summary><ol><li><a href="https://wiki.biligame.com/sr/英雄啊，兑现那染血的冀望" target="_blank" rel="noopener noreferrer">英雄啊，兑现那染血的冀望</a></li><li><a href="https://wiki.biligame.com/sr/母亲啊，暌离于冬去春来" target="_blank" rel="noopener noreferrer">母亲啊，暌离于冬去春来</a></li><li><a href="https://wiki.biligame.com/sr/英雄啊，回返那安宁的家乡" target="_blank" rel="noopener noreferrer">英雄啊，回返那安宁的家乡</a></li><li><a href="https://wiki.biligame.com/sr/英雄啊，粉碎那悲哀的造像" target="_blank" rel="noopener noreferrer">英雄啊，粉碎那悲哀的造像</a></li><li><a href="https://wiki.biligame.com/sr/英雄啊，点燃那最初的骄阳" target="_blank" rel="noopener noreferrer">英雄啊，点燃那最初的骄阳</a></li><li><a href="https://wiki.biligame.com/sr/英雄啊，将创世的凯歌奏响" target="_blank" rel="noopener noreferrer">英雄啊，将创世的凯歌奏响</a></li></ol><p class="chronicle-task-source">任务档案来自<a href="https://wiki.biligame.com/sr/因为太阳将要毁伤" target="_blank" rel="noopener noreferrer">社区整理的章节目录 ↗</a>。</p></details>
+        <nav class="chronicle-siblings" aria-label="3.4 相关阅读"><a href="#chronicle-3-3">← 3.3</a><a href="#fire-sun">回到本章星点</a><a href="#chronicle-3-5">3.5 →</a><a href="https://hsr.hoyoverse.com/en-us/news/157441" target="_blank" rel="noopener noreferrer">官方版本资料 ↗</a></nav>
+      </div>
+    </details>
+    <details class="echoArchive-entry" id="chronicle-3-5">
+      <summary><span class="echoArchive-index">3.5</span><span>英雄未死之前<small>改写火种需要怎样的代价？</small></span></summary>
+      <div class="echoArchive-body"><p>开拓者与昔涟商议对抗铁墓，试图借律法的力量改变负世火种与再创世的结果。</p>
+        <div class="chronicle-links"><a href="https://wiki.biligame.com/sr/%E6%B5%81%E5%B9%B4%E5%95%8A%EF%BC%8C%E6%B8%A1%E6%88%91%E6%BC%82%E6%B8%B8%E5%8D%83%E7%99%BE%E8%BD%BD" target="_blank" rel="noopener">任务原文 · 流年啊，渡我漂游千百载 ↗</a>
+        </div>
+        <div class="chronicle-reading"><h3>从律法入手，而非重走旧路</h3><p>开拓者和昔涟讨论下一次再创世的风险，转向律法寻找改写结果的可能。刻律德菈与海瑟音的故事让这条路不只是一个设定谜题，也关乎制定规则的人能否承受规则留下的代价。</p><p>重读这一章时，可以分别记下两件事：众人想改变的结局是什么，他们准备借哪一条规则打开缺口。这样到长夜篇，时间与记忆的线索不容易混在一起。</p></div>
+        <div class="chronicle-cast" role="group" aria-label="本章相关人物"><a href="#heirs" data-archive-heir="cerydra">刻律德菈</a><a href="#heirs" data-archive-heir="hysilens">海瑟音</a></div>
+        <details class="chronicle-task-index route-place" id="place-hysilens" data-route="hysilens" data-place="斯缇科西亚 · 水宫">
+          <summary>海瑟音 · 斯缇科西亚 · 水宫</summary><h4>听海底留下的证词</h4><p>走入被海水掩埋的宫殿，追索骑士与君主曾经并肩的日子。海瑟音对旧日的眷恋与守护之意，在这一段重逢里交织起来。</p>
+          <div class="chronicle-cast"><a href="#heirs" data-archive-heir="hysilens">返回海瑟音档案</a><a href="https://wiki.biligame.com/sr/大海啊，埋葬暗酒色的梦" target="_blank" rel="noopener noreferrer">读《大海啊，埋葬暗酒色的梦》 ↗</a></div>
+        </details>
+        <details class="chronicle-task-index route-place" id="place-cerydra" data-route="cerydra" data-place="斯缇科西亚">
+          <summary>刻律德菈 · 斯缇科西亚</summary><h4>从骑士眼中读君主</h4><p>从斯缇科西亚的旧事回望刻律德菈。把海瑟音眼中的君主与逐火者所需要的「律法」放在一起，能读到同一段历史里誓言与权力的两面。</p>
+          <div class="chronicle-cast"><a href="#heirs" data-archive-heir="cerydra">返回刻律德菈档案</a><a href="https://wiki.biligame.com/sr/大海啊，埋葬暗酒色的梦" target="_blank" rel="noopener noreferrer">读《大海啊，埋葬暗酒色的梦》 ↗</a></div>
+        </details>
+        <details class="chronicle-task-index"><summary>任务索引 · 7 项</summary><ol><li><a href="https://wiki.biligame.com/sr/流年啊，渡我漂游千百载" target="_blank" rel="noopener noreferrer">流年啊，渡我漂游千百载</a></li><li><a href="https://wiki.biligame.com/sr/初日啊，逐退群星与残月" target="_blank" rel="noopener noreferrer">初日啊，逐退群星与残月</a></li><li><a href="https://wiki.biligame.com/sr/游子啊，审谛蜡板的印痕" target="_blank" rel="noopener noreferrer">游子啊，审谛蜡板的印痕</a></li><li><a href="https://wiki.biligame.com/sr/归风啊，席卷旧尘登云天" target="_blank" rel="noopener noreferrer">归风啊，席卷旧尘登云天</a></li><li><a href="https://wiki.biligame.com/sr/花醴啊，盈满空心的树干" target="_blank" rel="noopener noreferrer">花醴啊，盈满空心的树干</a></li><li><a href="https://wiki.biligame.com/sr/大海啊，埋葬暗酒色的梦" target="_blank" rel="noopener noreferrer">大海啊，埋葬暗酒色的梦</a></li><li><a href="https://wiki.biligame.com/sr/囚人啊，踏过日影见沧溟" target="_blank" rel="noopener noreferrer">囚人啊，踏过日影见沧溟</a></li></ol><p class="chronicle-task-source">任务档案来自<a href="https://wiki.biligame.com/sr/英雄未死之前" target="_blank" rel="noopener noreferrer">社区整理的章节目录 ↗</a>。</p></details>
+        <nav class="chronicle-siblings" aria-label="3.5 相关阅读"><a href="#chronicle-3-4">← 3.4</a><a href="#fire-law">回到本章星点</a><a href="#chronicle-3-6">3.6 →</a><a href="https://www.hoyoverse.com/zh-tw/news/158568" target="_blank" rel="noopener noreferrer">官方版本资料 ↗</a></nav>
+      </div>
+    </details>
+    <details class="echoArchive-entry" id="chronicle-3-6">
+      <summary><span class="echoArchive-index">3.6</span><span>于长夜重返大地<small>谁来决定该留下的记忆？</small></span></summary>
+      <div class="echoArchive-body"><p>长夜月、三月七的记忆和丹恒的归途成为主线，世界内外不同的时间流速影响救援。</p>
+        <div class="chronicle-links"><a href="https://wiki.biligame.com/sr/%E9%95%BF%E5%A4%9C%E5%95%8A%EF%BC%8C%E5%85%88%E4%BA%8E%E9%BB%8E%E6%98%8E%E5%89%8D%E5%88%B0%E6%9D%A5" target="_blank" rel="noopener">任务原文 · 长夜啊，先于黎明前到来 ↗</a>
+        </div>
+        <div class="chronicle-reading"><h3>一条路为记忆，一条路为归来</h3><p>长夜月让三月七的记忆成为问题本身，丹恒则从另一条路尝试回到同伴身边。把两条线并读，会发现「回来」既是抵达某个地方，也是重新找到自己想保护的人。</p><p>读德谬歌矩阵相关对白时，记得区分角色自己的理解与剧情已经证实的事。长夜月对浮黎和记忆的解释是她的立场，不等同于全知叙述。</p></div>
+        <div class="chronicle-cast" role="group" aria-label="本章相关人物"><a href="#heirs" data-archive-heir="evernight">长夜月</a><a href="#heirs" data-archive-heir="danheng">丹恒 · 腾荒</a></div>
+        <details class="chronicle-task-index route-place" id="place-evernight" data-route="evernight" data-place="无名泰坦大墓 · 德谬歌矩阵">
+          <summary>长夜月 · 无名泰坦大墓 · 德谬歌矩阵</summary><h4>谁有权留下记忆</h4><p>进入大墓，沿着昔涟留下的涟漪抵达矩阵。长夜月在这里谈起浮黎的瞥视；读她的判断时，也可以想想开拓者为何愿意给记忆另一种归宿。</p>
+          <div class="chronicle-cast"><a href="#heirs" data-archive-heir="evernight">返回长夜月档案</a><a href="https://wiki.biligame.com/sr/大墓啊，深藏轮回的秘密" target="_blank" rel="noopener noreferrer">读《大墓啊，深藏轮回的秘密》 ↗</a></div>
+        </details>
+        <details class="chronicle-task-index route-place" id="place-danheng" data-route="danheng" data-place="神悟树庭 · 辉痕圣林">
+          <summary>丹恒 · 腾荒 · 神悟树庭 · 辉痕圣林</summary><h4>大地交到谁的手里</h4><p>丹恒再度踏入翁法罗斯，在辉痕圣林与山之民相遇。从这一段读起，追随列车护卫走向承载大地的试炼。</p>
+          <div class="chronicle-cast"><a href="#heirs" data-archive-heir="danheng">返回丹恒 · 腾荒档案</a><a href="https://wiki.biligame.com/sr/大地啊，承载万物的苦难" target="_blank" rel="noopener noreferrer">读《大地啊，承载万物的苦难》 ↗</a></div>
+        </details>
+        <details class="chronicle-task-index"><summary>任务索引 · 9 项</summary><ol><li><a href="https://wiki.biligame.com/sr/长夜啊，先于黎明前到来" target="_blank" rel="noopener noreferrer">长夜啊，先于黎明前到来</a></li><li><a href="https://wiki.biligame.com/sr/归途啊，近在咫尺难抵达" target="_blank" rel="noopener noreferrer">归途啊，近在咫尺难抵达</a></li><li><a href="https://wiki.biligame.com/sr/旅者啊，徘徊中忘却失真" target="_blank" rel="noopener noreferrer">旅者啊，徘徊中忘却失真</a></li><li><a href="https://wiki.biligame.com/sr/忆者啊，命途长河上溯洄" target="_blank" rel="noopener noreferrer">忆者啊，命途长河上溯洄</a></li><li><a href="https://wiki.biligame.com/sr/烈阳啊，为迷途照明前路" target="_blank" rel="noopener noreferrer">烈阳啊，为迷途照明前路</a></li><li><a href="https://wiki.biligame.com/sr/大地啊，承载万物的苦难" target="_blank" rel="noopener noreferrer">大地啊，承载万物的苦难</a></li><li><a href="https://wiki.biligame.com/sr/大墓啊，深藏轮回的秘密" target="_blank" rel="noopener noreferrer">大墓啊，深藏轮回的秘密</a></li><li><a href="https://wiki.biligame.com/sr/重逢啊，笑泪相拥的约定" target="_blank" rel="noopener noreferrer">重逢啊，笑泪相拥的约定</a></li><li><a href="https://wiki.biligame.com/sr/诸神啊，奏响创世的凯歌" target="_blank" rel="noopener noreferrer">诸神啊，奏响创世的凯歌</a></li></ol><p class="chronicle-task-source">任务档案来自<a href="https://wiki.biligame.com/sr/于长夜重返大地" target="_blank" rel="noopener noreferrer">社区整理的章节目录 ↗</a>。</p></details>
+        <nav class="chronicle-siblings" aria-label="3.6 相关阅读"><a href="#chronicle-3-5">← 3.5</a><a href="#fire-night">回到本章星点</a><a href="#chronicle-3-7">3.7 →</a><a href="https://www.hoyolab.com/article/41071784" target="_blank" rel="noopener noreferrer">官方版本资料 ↗</a></nav>
+      </div>
+    </details>
+    <details class="echoArchive-entry" id="chronicle-3-7">
+      <summary><span class="echoArchive-index">3.7</span><span>成为昨日的明天<small>在世界尽头赴约</small></span></summary>
+      <div class="echoArchive-body"><p>开拓者承担负世试炼，与昔涟拼合记忆，与同伴共同迎向铁墓。</p>
+        <div class="chronicle-links"><a href="https://wiki.biligame.com/sr/%E6%99%A8%E6%9B%A6%E5%95%8A%EF%BC%8C%E5%86%8D%E6%8A%9A%E6%98%A0%E9%81%A5%E8%BF%9C%E5%9C%B0%E5%B9%B3" target="_blank" rel="noopener">任务原文 · 晨曦啊，再抚映遥远地平 ↗</a>
+          <a class="echoArchive-cue" href="https://music.apple.com/us/song/1851939298" target="_blank" rel="noopener noreferrer">♪ 听《再创世》 ↗</a>
+        </div>
+        <div class="chronicle-reading"><h3>决战之外，还有一场道别</h3><p>星穹列车和黄金裔迎向铁墓时，昔涟与开拓者的故事并没有只剩战斗。重回哀丽秘榭的海边，过去散落的记忆和眼前的道别终于有了落脚点。</p><p>读完可以回到 3.0：第一次走进奥赫玛，人们想保住的是一座城的灯；到了终章，读者才知道那些被保存下来的记忆为什么同样值得守护。</p></div>
+        <div class="chronicle-cast" role="group" aria-label="本章相关人物"><a href="#thirteen" data-archive-heir="cyrene">昔涟</a><a href="#heirs" data-archive-heir="phainon">白厄</a></div>
+        <details class="chronicle-task-index route-place" id="place-cyrene" data-route="cyrene" data-place="哀丽秘榭 · 码头">
+          <summary>昔涟 · 哀丽秘榭 · 码头</summary><h4>决战前再看一次海</h4><p>与昔涟走到家乡的码头，听她讲述往事。终章把告别留在海边，也把关于记忆的答案放回两个人曾经共同走过的地方。</p>
+          <div class="chronicle-cast"><a href="#thirteen" data-archive-heir="cyrene">返回昔涟档案</a><a href="https://wiki.biligame.com/sr/晨曦啊，再抚映遥远地平" target="_blank" rel="noopener noreferrer">读《晨曦啊，再抚映遥远地平》 ↗</a></div>
+        </details>
+        <details class="chronicle-task-index"><summary>任务索引 · 7 项</summary><ol><li><a href="https://wiki.biligame.com/sr/晨曦啊，再抚映遥远地平" target="_blank" rel="noopener noreferrer">晨曦啊，再抚映遥远地平</a></li><li><a href="https://wiki.biligame.com/sr/星路长驰，穹宇远征" target="_blank" rel="noopener noreferrer">星路长驰，穹宇远征</a></li><li><a href="https://wiki.biligame.com/sr/魔女的孤诣课题" target="_blank" rel="noopener noreferrer">魔女的孤诣课题</a></li><li><a href="https://wiki.biligame.com/sr/英雄啊，归以凡身向侵晨" target="_blank" rel="noopener noreferrer">英雄啊，归以凡身向侵晨</a></li><li><a href="https://wiki.biligame.com/sr/纸页啊，镌留记忆的涟漪" target="_blank" rel="noopener noreferrer">纸页啊，镌留记忆的涟漪</a></li><li><a href="https://wiki.biligame.com/sr/银辇啊，挽别那人间史诗" target="_blank" rel="noopener noreferrer">银辇啊，挽别那人间史诗</a></li><li><a href="https://wiki.biligame.com/sr/落英啊，残芳纷飞留归躅" target="_blank" rel="noopener noreferrer">落英啊，残芳纷飞留归躅</a></li></ol><p class="chronicle-task-source">任务档案来自<a href="https://wiki.biligame.com/sr/成为昨日的明天" target="_blank" rel="noopener noreferrer">社区整理的章节目录 ↗</a>。</p></details>
+        <nav class="chronicle-siblings" aria-label="3.7 相关阅读"><a href="#chronicle-3-6">← 3.6</a><a href="#fire-tomorrow">回到本章星点</a><a class="route-epilogue" href="#thirteen">前往昔涟的尾声 <span aria-hidden="true">↗</span></a><a href="https://www.hoyoverse.com/en-us/news/160640" target="_blank" rel="noopener noreferrer">官方版本资料 ↗</a></nav>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- 十二黄金裔 -->
+<section class="heirs" id="heirs" aria-labelledby="heirsTitle">
+  <div class="section-head reveal">
+    <div class="section-meta"><span class="section-greek">ΔΩΔΕΚΑ</span><span class="section-code">TWELVE CHRYSOS HEIRS</span></div>
+    <span class="section-tag">Ⅱ · 十二黄金裔</span>
+    <h2 id="heirsTitle">流淌金血的十二人</h2>
+    <p class="section-lead">他们各自拥有一枚火种、一句预言，与一张被命运写好的结局。<br/>点击卡面，读一读他们留在世上的名字。</p>
+  </div>
+  <nav class="lore-index" aria-label="档案馆分区">
+    <span>档案馆</span><a href="#heirGrid">黄金裔名录 ↓</a><a href="#titan-atlas">泰坦与火种 ↓</a><a href="#lightcones">光锥长廊 ↓</a>
+  </nav>
+
+  <div class="heir-grid" id="heirGrid"></div>
+</section>
+
+
+<!-- 泰坦与火种图鉴 -->
+<section class="titan-atlas" id="titan-atlas" aria-labelledby="titanAtlasTitle">
+  <div class="section-head">
+    <div class="section-meta"><span class="section-greek" aria-hidden="true">ΤΙΤΑΝΕΣ</span><span class="section-code">TITANS &amp; CORE­FLAMES</span></div>
+    <span class="section-tag">世界观索引 · 十二火种</span>
+    <h2 id="titanAtlasTitle">泰坦与火种图鉴</h2>
+    <p class="section-lead">先认火种，再认人物。选一位泰坦，从三条线索读进主线。</p>
+    <p class="titan-atlas-note">按权能分组。相关人物是阅读线索，不是历代继承名单；跳转章节后可能有剧透。</p>
+  </div>
+  <div class="titan-atlas-grid">
+    <section class="titan-atlas-group" style="--atlas-accent:#a6d8f5" aria-labelledby="titanGroup1">
+      <p class="titan-atlas-kicker" aria-hidden="true">01 / 天地有形</p>
+      <h3 id="titanGroup1">支柱</h3>
+      <div class="titan-atlas-entries">
+        <details class="titan-atlas-entry">
+          <summary><span class="titan-flame-mark" aria-hidden="true"></span><span class="titan-summary-name"><strong>吉奥里亚</strong><small>大地</small></span><span class="titan-disclosure" aria-hidden="true"></span></summary>
+          <dl>
+            <div><dt>火种是什么</dt><dd>大地的火种，关联山岳与承托万物的力量。</dd></div>
+            <div><dt>跟谁有关</dt><dd><strong>丹恒·腾荒</strong> · 守护大地火种。</dd></div>
+            <div><dt>去哪读下文</dt><dd><a href="#chronicle-3-6">3.6 · 大地上的归途<span aria-hidden="true"> ↗</span></a></dd></div>
+          </dl>
+        </details>
+        <details class="titan-atlas-entry">
+          <summary><span class="titan-flame-mark" aria-hidden="true"></span><span class="titan-summary-name"><strong>法吉娜</strong><small>海洋</small></span><span class="titan-disclosure" aria-hidden="true"></span></summary>
+          <dl>
+            <div><dt>火种是什么</dt><dd>海洋的火种，关联潮汐与翁法罗斯的海域。</dd></div>
+            <div><dt>跟谁有关</dt><dd><strong>海瑟音</strong> · 与净化海洋火种相关。</dd></div>
+            <div><dt>去哪读下文</dt><dd><a href="#chronicle-3-5">3.5 · 海瑟音与旧时代<span aria-hidden="true"> ↗</span></a></dd></div>
+          </dl>
+        </details>
+        <details class="titan-atlas-entry">
+          <summary><span class="titan-flame-mark" aria-hidden="true"></span><span class="titan-summary-name"><strong>艾格勒</strong><small>天空</small></span><span class="titan-disclosure" aria-hidden="true"></span></summary>
+          <dl>
+            <div><dt>火种是什么</dt><dd>天空的火种，关联云间城邦与晨昏。</dd></div>
+            <div><dt>跟谁有关</dt><dd><strong>风堇</strong> · 与守护天空火种相关。</dd></div>
+            <div><dt>去哪读下文</dt><dd><a href="#chronicle-3-3">3.3 · 直面天空<span aria-hidden="true"> ↗</span></a></dd></div>
+          </dl>
+        </details>
+      </div>
+    </section>
+    <section class="titan-atlas-group" style="--atlas-accent:#c9b9ff" aria-labelledby="titanGroup2">
+      <p class="titan-atlas-kicker" aria-hidden="true">02 / 行旅有序</p>
+      <h3 id="titanGroup2">命运</h3>
+      <div class="titan-atlas-entries">
+        <details class="titan-atlas-entry">
+          <summary><span class="titan-flame-mark" aria-hidden="true"></span><span class="titan-summary-name"><strong>欧洛尼斯</strong><small>岁月</small></span><span class="titan-disclosure" aria-hidden="true"></span></summary>
+          <dl>
+            <div><dt>火种是什么</dt><dd>岁月的火种，关联时间与记忆。</dd></div>
+            <div><dt>跟谁有关</dt><dd><strong>长夜月</strong> · 与隐匿岁月火种相关。</dd></div>
+            <div><dt>去哪读下文</dt><dd><a href="#chronicle-3-6">3.6 · 长夜与记忆<span aria-hidden="true"> ↗</span></a></dd></div>
+          </dl>
+        </details>
+        <details class="titan-atlas-entry">
+          <summary><span class="titan-flame-mark" aria-hidden="true"></span><span class="titan-summary-name"><strong>塔兰顿</strong><small>律法</small></span><span class="titan-disclosure" aria-hidden="true"></span></summary>
+          <dl>
+            <div><dt>火种是什么</dt><dd>律法的火种，关联规则与裁决。</dd></div>
+            <div><dt>跟谁有关</dt><dd><strong>刻律德菈</strong> · 执掌律法火种。</dd></div>
+            <div><dt>去哪读下文</dt><dd><a href="#chronicle-3-5">3.5 · 改写旧史<span aria-hidden="true"> ↗</span></a></dd></div>
+          </dl>
+        </details>
+        <details class="titan-atlas-entry">
+          <summary><span class="titan-flame-mark" aria-hidden="true"></span><span class="titan-summary-name"><strong>雅努斯</strong><small>门径</small></span><span class="titan-disclosure" aria-hidden="true"></span></summary>
+          <dl>
+            <div><dt>火种是什么</dt><dd>门径的火种，关联门扉、行旅与指引。</dd></div>
+            <div><dt>跟谁有关</dt><dd><strong>缇宝</strong> · 门径火种相关的黄金裔。</dd></div>
+            <div><dt>去哪读下文</dt><dd><a href="#chronicle-3-1">3.1 · 门扉之启<span aria-hidden="true"> ↗</span></a></dd></div>
+          </dl>
+        </details>
+      </div>
+    </section>
+    <section class="titan-atlas-group" style="--atlas-accent:#f5d996" aria-labelledby="titanGroup3">
+      <p class="titan-atlas-kicker" aria-hidden="true">03 / 世间初成</p>
+      <h3 id="titanGroup3">创生</h3>
+      <div class="titan-atlas-entries">
+        <details class="titan-atlas-entry">
+          <summary><span class="titan-flame-mark" aria-hidden="true"></span><span class="titan-summary-name"><strong>刻法勒</strong><small>负世</small></span><span class="titan-disclosure" aria-hidden="true"></span></summary>
+          <dl>
+            <div><dt>火种是什么</dt><dd>负世的火种，关联承载世界与众生的命运。</dd></div>
+            <div><dt>跟谁有关</dt><dd><strong>白厄</strong> · 与负世火种相关；终章也涉及开拓者的负世试炼。</dd></div>
+            <div><dt>去哪读下文</dt><dd><a href="#chronicle-3-4">3.4 · 白厄与太阳<span aria-hidden="true"> ↗</span></a></dd></div>
+          </dl>
+        </details>
+        <details class="titan-atlas-entry">
+          <summary><span class="titan-flame-mark" aria-hidden="true"></span><span class="titan-summary-name"><strong>墨涅塔</strong><small>浪漫</small></span><span class="titan-disclosure" aria-hidden="true"></span></summary>
+          <dl>
+            <div><dt>火种是什么</dt><dd>浪漫的火种，阿格莱雅的金丝是认识它的一条线索。</dd></div>
+            <div><dt>跟谁有关</dt><dd><strong>阿格莱雅</strong> · 背负浪漫火种，召集逐火者。</dd></div>
+            <div><dt>去哪读下文</dt><dd><a href="#chronicle-3-0">3.0 · 初识黄金裔<span aria-hidden="true"> ↗</span></a></dd></div>
+          </dl>
+        </details>
+        <details class="titan-atlas-entry">
+          <summary><span class="titan-flame-mark" aria-hidden="true"></span><span class="titan-summary-name"><strong>瑟希斯</strong><small>理性</small></span><span class="titan-disclosure" aria-hidden="true"></span></summary>
+          <dl>
+            <div><dt>火种是什么</dt><dd>理性的火种，关联知识、推理与对预言的追问。</dd></div>
+            <div><dt>跟谁有关</dt><dd><strong>那刻夏</strong> · 向理性的火种发起挑战。</dd></div>
+            <div><dt>去哪读下文</dt><dd><a href="#chronicle-3-2">3.2 · 理性与试炼<span aria-hidden="true"> ↗</span></a></dd></div>
+          </dl>
+        </details>
+      </div>
+    </section>
+    <section class="titan-atlas-group" style="--atlas-accent:#f1b9c0" aria-labelledby="titanGroup4">
+      <p class="titan-atlas-kicker" aria-hidden="true">04 / 变故与代价</p>
+      <h3 id="titanGroup4">灾厄</h3>
+      <div class="titan-atlas-entries">
+        <details class="titan-atlas-entry">
+          <summary><span class="titan-flame-mark" aria-hidden="true"></span><span class="titan-summary-name"><strong>尼卡多利</strong><small>纷争</small></span><span class="titan-disclosure" aria-hidden="true"></span></summary>
+          <dl>
+            <div><dt>火种是什么</dt><dd>纷争的火种，关联争斗与悬锋城的传统。</dd></div>
+            <div><dt>跟谁有关</dt><dd><strong>万敌</strong> · 追寻纷争火种，面对是否接过神权的选择。</dd></div>
+            <div><dt>去哪读下文</dt><dd><a href="#chronicle-3-1">3.1 · 悬锋王储<span aria-hidden="true"> ↗</span></a></dd></div>
+          </dl>
+        </details>
+        <details class="titan-atlas-entry">
+          <summary><span class="titan-flame-mark" aria-hidden="true"></span><span class="titan-summary-name"><strong>塞纳托斯</strong><small>死亡</small></span><span class="titan-disclosure" aria-hidden="true"></span></summary>
+          <dl>
+            <div><dt>火种是什么</dt><dd>死亡的火种，关联生命终结与亡者渡往冥界。</dd></div>
+            <div><dt>跟谁有关</dt><dd><strong>遐蝶</strong> · 踏上追寻死亡火种的旅程。</dd></div>
+            <div><dt>去哪读下文</dt><dd><a href="#chronicle-3-2">3.2 · 安眠地与冥河<span aria-hidden="true"> ↗</span></a></dd></div>
+          </dl>
+        </details>
+        <details class="titan-atlas-entry">
+          <summary><span class="titan-flame-mark" aria-hidden="true"></span><span class="titan-summary-name"><strong>扎格列斯</strong><small>诡计</small></span><span class="titan-disclosure" aria-hidden="true"></span></summary>
+          <dl>
+            <div><dt>火种是什么</dt><dd>诡计的火种，关联谎言、机巧与出其不意。</dd></div>
+            <div><dt>跟谁有关</dt><dd><strong>赛飞儿</strong> · 与诡计火种相关的黄金裔。</dd></div>
+            <div><dt>去哪读下文</dt><dd><a href="#chronicle-3-3">3.3 · 黎明前的诡计<span aria-hidden="true"> ↗</span></a></dd></div>
+          </dl>
+        </details>
+      </div>
+    </section>
+  </div>
+  <p class="titan-atlas-credit">延伸阅读：<a href="https://hsr.hoyoverse.com/en-us/news/127760" rel="noopener noreferrer" target="_blank">官方泰坦短片</a> · <a href="https://hsr.hoyoverse.com/en-us/character?charIndex=12&amp;worldIndex=11" rel="noopener noreferrer" target="_blank">官方黄金裔档案</a></p>
+</section>
+
+<!-- 光锥 -->
+<section class="cones" id="lightcones" aria-labelledby="conesTitle">
+  <div class="section-head reveal">
+    <div class="section-meta"><span class="section-greek">ΦΩΣ</span><span class="section-code">LIGHT CONES</span></div>
+    <span class="section-tag">Ⅲ · 光锥</span>
+    <h2 id="conesTitle">命途在光里留下的形状</h2>
+    <p class="section-lead">光锥是命途在世间投下的剪影。<br/>从阿格莱雅的金线到昔涟的回眸，十三张卡面各自留住了一个瞬间。</p>
+  </div>
+  <div class="cone-rail" id="coneRail"></div>
+</section>
+
+<!-- 第十三位 -->
+<section class="thirteen" id="thirteen" aria-labelledby="thirteenTitle">
+  <div class="section-head reveal">
+    <div class="section-meta"><span class="section-greek">ΤΡΕΙΣ ΚΑΙ ΔΕΚΑ</span><span class="section-code">THE THIRTEENTH</span></div>
+    <span class="section-tag">Ⅳ · 未被写下的名字</span>
+    <h2 id="thirteenTitle">「第十三个归来，仍旧是第一个」</h2>
+    <p class="section-lead">远古的历石上刻着这样一句话。<br/>在十二位黄金裔之外，还有一个几乎被从世界里抹去的名字。</p>
+  </div>
+
+  <div class="flip-wrap reveal">
+    <button class="flip-card" id="flipCard" aria-label="翻开第十三位">
+      <span class="flip-inner">
+        <span class="flip-face flip-front">
+          <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M36 12C20 12 8 24 8 40s12 28 28 28c26 0 32-56 54-56 16 0 28 12 28 28s-12 28-28 28c-22 0-28-56-54-56z"/></svg>
+          <em>第十三位</em>
+          <b>点 击 翻 开</b>
+        </span>
+        <span class="flip-face flip-back">
+          <img src="assets/lightcones/cyrene.webp" alt="昔涟的光锥" loading="lazy" />
+          <span class="flip-meta">
+            <em>昔涟 · Cyrene</em>
+            <b>「往昔的涟漪」</b>
+            <i>汝将收梢于花开时，一如终结诞下起始。</i>
+          </span>
+        </span>
+      </span>
+    </button>
+    <p class="flip-note">翻开卡面，就会打开昔涟的三页记忆。 <a id="cyreneMemoryLink" class="cyrene-open-link" href="#cyrene-memories">直接阅读 <span aria-hidden="true">↗</span></a></p>
+  </div>
+
+  <div class="cyrene-pages" id="cyrene-memories" role="region" aria-labelledby="cyreneMemoryTitle">
+    <header class="cyrene-memory-head">
+      <p class="cyrene-memory-kicker">尾声 <span aria-hidden="true">✦</span> CYRENE</p>
+      <h3 id="cyreneMemoryTitle" tabindex="-1">昔涟的三页记忆</h3>
+      <p>把史诗合上之前，再回哀丽秘榭走一趟。</p>
+    </header>
+    <div class="cyrene-memory-leaves">
+      <details class="cyrene-memory-leaf" open>
+        <summary><span class="cyrene-leaf-number" aria-hidden="true">01</span><span><strong>初见</strong><small>3.0 · 初遇迷迷</small></span><span class="cyrene-leaf-toggle" aria-hidden="true"></span></summary>
+        <div class="cyrene-leaf-body">
+          <p>初到翁法罗斯，开拓者先遇见的是一只来历不明的忆灵。它的叫声听起来像「迷迷」，这个称呼便留了下来。那时还不知道它和昔涟有什么关系；回头再读，这只一路同行的小伙伴，才是开拓者与她的故事最早开始的地方。</p>
+          <div class="cyrene-leaf-links"><a href="#chronicle-3-0">读 3.0 · 落木逐火英雄纪 <span aria-hidden="true">↗</span></a><a href="https://blog.zh-hant.playstation.com/2025/01/14/20250114-honkaistarrail/" target="_blank" rel="noopener noreferrer">3.0 官方前瞻 <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </details>
+      <details class="cyrene-memory-leaf">
+        <summary><span class="cyrene-leaf-number" aria-hidden="true">02</span><span><strong>重逢</strong><small>3.4–3.5 · 哀丽秘榭的重逢</small></span><span class="cyrene-leaf-toggle" aria-hidden="true"></span></summary>
+        <div class="cyrene-leaf-body">
+          <p>3.4 的白厄回忆把我们带到哀丽秘榭，也让昔涟以另一副模样走进故事。到 3.5，开拓者再回到这里，与她谈起下一次再创世的危险。从只听懂一声「迷迷」，到能一起商量世界的明天，这才是重逢真正不同的地方。</p>
+          <div class="cyrene-leaf-links"><a href="#chronicle-3-4">读 3.4 · 因为太阳将要毁伤 <span aria-hidden="true">↗</span></a><a href="#chronicle-3-5">读 3.5 · 英雄未死之前 <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </details>
+      <details class="cyrene-memory-leaf cyrene-memory-spoiler">
+        <summary><span class="cyrene-leaf-number" aria-hidden="true">03</span><span><strong>告别</strong><small>3.7 终章剧透 · 点开阅读</small></span><span class="cyrene-leaf-toggle" aria-hidden="true"></span></summary>
+        <div class="cyrene-leaf-body">
+          <p>在终章，昔涟与开拓者再次来到哀丽秘榭的码头。决战就在前面，故事却肯停下来，让他们再看一眼海。读到这里才明白，那些被记住的日常，并不是史诗的边角，而是人们争取明天的理由。</p>
+          <a href="#chronicle-3-7">读 3.7 · 成为昨日的明天 <span aria-hidden="true">↗</span></a>　<a href="#place-cyrene">到哀丽秘榭的码头 →</a>
+        </div>
+      </details>
+    </div>
+    <div class="cyrene-return">
+      <p>读完这一页，再回奥赫玛的城门看看。</p>
+      <a href="#fire-dawn">回到最初那颗星 <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 页脚 -->
+<footer class="foot">
+  <div class="foot-inf">∞</div>
+  <p class="foot-line">愿此行，终抵群星。</p>
+  <p class="foot-meta">翁法罗斯 · AMPHOREUS　|　非官方同人主题站　|　v1.1</p>
+  <p class="foot-note">设定与角色版权归米哈游 / HoYoverse 所有，配乐由 HOYO-MiX 创作。本站仅作同人展示，不用于任何商业用途。</p>
+</footer>
+
+<!-- 全站配乐 -->
+<aside id="scoreDock" class="scoreDock scoreDock--official" aria-label="翁法罗斯官方配乐入口">
+  <details><summary class="scoreDock-bar">♪ 星海留声 <small>官方收听 ↗</small></summary>
+    <ul aria-label="HOYO-MiX 官方曲目">
+      <li><a href="https://music.apple.com/us/song/1851939298" target="_blank" rel="noopener noreferrer">再创世 ↗</a></li>
+      <li><a href="https://music.apple.com/us/song/1851939300" target="_blank" rel="noopener noreferrer">打碎神的冠冕 ↗</a></li>
+      <li><a href="https://music.apple.com/us/song/1851939025" target="_blank" rel="noopener noreferrer">黄金色祝愿 ↗</a></li>
+      <li><a href="https://music.apple.com/us/song/1851939292" target="_blank" rel="noopener noreferrer">深爱的世界 ↗</a></li>
+    </ul>
+    <p>Apple Music · 本站不托管音频</p>
+  </details>
+</aside>
+
+<!-- 回到顶部 -->
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+</button>
+
+<!-- 详情弹层 -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <button class="modal-close" data-close aria-label="关闭">×</button>
+    <div class="modal-visual">
+      <img class="modal-blur" id="modalBlur" alt="" aria-hidden="true" />
+      <img class="modal-photo" id="modalPhoto" alt="" />
+    </div>
+    <div class="modal-body">
+      <p class="modal-index" id="modalIndex"></p>
+      <h3 class="modal-name" id="modalName"></h3>
+      <p class="modal-en" id="modalEn"></p>
+      <p class="modal-title" id="modalTitle"></p>
+      <a id="heirChapter" hidden></a> <a id="heirPlace" hidden></a>
+            <aside class="peer-voice" data-voice-owner="phainon" aria-labelledby="peer-phainon" hidden>
+        <h4 id="peer-phainon">白厄眼中的阿格莱雅</h4>
+        <blockquote>「才装得下整个世界的心愿」</blockquote>
+        <p>有人觉得阿格莱雅心里空荡荡的。白厄却觉得，正因为她给自己留得这样少，整座城的愿望才有地方安放。</p>
+        <div class="peer-actions"><button type="button" data-peer="aglaea">打开阿格莱雅的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/白厄/语音#:~:text=%E6%89%8D%E8%A3%85%E5%BE%97%E4%B8%8B%E6%95%B4%E4%B8%AA%E4%B8%96%E7%95%8C%E7%9A%84%E5%BF%83%E6%84%BF" target="_blank" rel="noopener noreferrer">语音出处 · 关于阿格莱雅 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="aglaea" aria-labelledby="peer-aglaea" hidden>
+        <h4 id="peer-aglaea">阿格莱雅眼中的白厄</h4>
+        <blockquote>「接纳他人的愿望，并将其化作己身之心愿」</blockquote>
+        <p>阿格莱雅把白厄比作一张留白的画布。在她看来，人们愿意把希望交给他，是因为别人的愿望到了他那里，也会成为他自己的愿望。</p>
+        <div class="peer-actions"><button type="button" data-peer="phainon">打开白厄的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/阿格莱雅/语音#:~:text=%E6%8E%A5%E7%BA%B3%E4%BB%96%E4%BA%BA%E7%9A%84%E6%84%BF%E6%9C%9B%EF%BC%8C%E5%B9%B6%E5%B0%86%E5%85%B6%E5%8C%96%E4%BD%9C%E5%B7%B1%E8%BA%AB%E4%B9%8B%E5%BF%83%E6%84%BF" target="_blank" rel="noopener noreferrer">语音出处 · 关于白厄 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="aglaea" aria-labelledby="peer-aglaea-cipher" hidden>
+        <h4 id="peer-aglaea-cipher">阿格莱雅眼中的赛飞儿</h4>
+        <blockquote>「盖不住她的失落」</blockquote>
+        <p>阿格莱雅记得分别时赛飞儿的眼神。即使赛飞儿什么也没说，她仍相信那次离开另有苦衷。</p>
+        <div class="peer-actions"><button type="button" data-peer="cipher">打开赛飞儿的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/阿格莱雅/语音#:~:text=%E7%9B%96%E4%B8%8D%E4%BD%8F%E5%A5%B9%E7%9A%84%E5%A4%B1%E8%90%BD" target="_blank" rel="noopener noreferrer">语音出处 · 关于赛飞儿 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="tribbie" aria-labelledby="peer-tribbie-mydei" hidden>
+        <h4 id="peer-tribbie-mydei">缇宝眼中的万敌</h4>
+        <blockquote>「我可是很擅长教人的」</blockquote>
+        <p>说到自己的学生，缇宝最得意的是，小敌连军事和历史也能拿第一。</p>
+        <div class="peer-actions"><button type="button" data-peer="mydei">打开万敌的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/缇宝/语音#:~:text=%E6%88%91%E5%8F%AF%E6%98%AF%E5%BE%88%E6%93%85%E9%95%BF%E6%95%99%E4%BA%BA%E7%9A%84" target="_blank" rel="noopener noreferrer">语音出处 · 关于万敌 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="tribbie" aria-labelledby="peer-tribbie-hyacine" hidden>
+        <h4 id="peer-tribbie-hyacine">缇宝眼中的风堇</h4>
+        <blockquote>「煦光般温柔的笑容」</blockquote>
+        <p>风堇一直替三姐妹想办法延缓磨损。缇宝说，看见她来，光是那个笑容就能让大家打起精神。</p>
+        <div class="peer-actions"><button type="button" data-peer="hyacine">打开风堇的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/缇宝/语音#:~:text=%E7%85%A6%E5%85%89%E8%88%AC%E6%B8%A9%E6%9F%94%E7%9A%84%E7%AC%91%E5%AE%B9" target="_blank" rel="noopener noreferrer">语音出处 · 关于风堇 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="mydei" aria-labelledby="peer-mydei-phainon" hidden>
+        <h4 id="peer-mydei-phainon">万敌眼中的白厄</h4>
+        <blockquote>「直视我的后背」</blockquote>
+        <p>两人曾一连打了几十个日夜也没分出胜负。万敌用战士的方式说出信任：上了战场，他敢把背后交给白厄。</p>
+        <div class="peer-actions"><button type="button" data-peer="phainon">打开白厄的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/万敌/语音#:~:text=%E7%9B%B4%E8%A7%86%E6%88%91%E7%9A%84%E5%90%8E%E8%83%8C" target="_blank" rel="noopener noreferrer">语音出处 · 关于白厄 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="mydei" aria-labelledby="peer-mydei-tribbie" hidden>
+        <h4 id="peer-mydei-tribbie">万敌眼中的缇宝</h4>
+        <blockquote>「将其视作一种希望」</blockquote>
+        <p>万敌从三姐妹带来的神谕中听到了另一层意思：时局再坏，人依然可以自己作决定，押上一切去试。</p>
+        <div class="peer-actions"><button type="button" data-peer="tribbie">打开缇宝的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/万敌/语音#:~:text=%E5%B0%86%E5%85%B6%E8%A7%86%E4%BD%9C%E4%B8%80%E7%A7%8D%E5%B8%8C%E6%9C%9B" target="_blank" rel="noopener noreferrer">语音出处 · 关于缇宝•缇安•缇宁 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="castorice" aria-labelledby="peer-castorice-hyacine" hidden>
+        <h4 id="peer-castorice-hyacine">遐蝶眼中的风堇</h4>
+        <blockquote>「那眼泪绝不会带入病房」</blockquote>
+        <p>遐蝶知道，风堇也会为治不了的病落泪。等走进病房，她却总想让病人看见自己明朗的一面。</p>
+        <div class="peer-actions"><button type="button" data-peer="hyacine">打开风堇的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/遐蝶/语音#:~:text=%E9%82%A3%E7%9C%BC%E6%B3%AA%E7%BB%9D%E4%B8%8D%E4%BC%9A%E5%B8%A6%E5%85%A5%E7%97%85%E6%88%BF" target="_blank" rel="noopener noreferrer">语音出处 · 关于风堇 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="castorice" aria-labelledby="peer-castorice-cipher" hidden>
+        <h4 id="peer-castorice-cipher">遐蝶眼中的赛飞儿</h4>
+        <blockquote>「赔得血本无归」</blockquote>
+        <p>赛飞儿算起逐火这笔账，总说自己要亏。遐蝶听得多了，反倒觉得她还有难以开口的心事。</p>
+        <div class="peer-actions"><button type="button" data-peer="cipher">打开赛飞儿的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/遐蝶/语音#:~:text=%E8%B5%94%E5%BE%97%E8%A1%80%E6%9C%AC%E6%97%A0%E5%BD%92" target="_blank" rel="noopener noreferrer">语音出处 · 关于赛飞儿 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="anaxa" aria-labelledby="peer-anaxa-castorice" hidden>
+        <h4 id="peer-anaxa-castorice">那刻夏眼中的遐蝶</h4>
+        <blockquote>「靠亲手触摸」</blockquote>
+        <p>那刻夏看得出，读书能让遐蝶敞开心扉。但有一个答案，他觉得她得走出书本，亲自去找。</p>
+        <div class="peer-actions"><button type="button" data-peer="castorice">打开遐蝶的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/那刻夏/语音#:~:text=%E9%9D%A0%E4%BA%B2%E6%89%8B%E8%A7%A6%E6%91%B8" target="_blank" rel="noopener noreferrer">语音出处 · 关于遐蝶 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="anaxa" aria-labelledby="peer-anaxa-aglaea" hidden>
+        <h4 id="peer-anaxa-aglaea">那刻夏眼中的阿格莱雅</h4>
+        <blockquote>「也包括她自己」</blockquote>
+        <p>在那刻夏眼里，阿格莱雅为夺回火种，把每个人都算进了可以付出的代价。她连自己也算了进去。</p>
+        <div class="peer-actions"><button type="button" data-peer="aglaea">打开阿格莱雅的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/那刻夏/语音#:~:text=%E4%B9%9F%E5%8C%85%E6%8B%AC%E5%A5%B9%E8%87%AA%E5%B7%B1" target="_blank" rel="noopener noreferrer">语音出处 · 关于阿格莱雅 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="hyacine" aria-labelledby="peer-hyacine-tribbie" hidden>
+        <h4 id="peer-hyacine-tribbie">风堇眼中的缇宝</h4>
+        <blockquote>「一直看着前方」</blockquote>
+        <p>风堇记得搭三姐妹的火筒穿过云石天宫。她们教她的小诀窍很实在：眼睛往前看，心里就没那么怕了。</p>
+        <div class="peer-actions"><button type="button" data-peer="tribbie">打开缇宝的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/风堇/语音#:~:text=%E4%B8%80%E7%9B%B4%E7%9C%8B%E7%9D%80%E5%89%8D%E6%96%B9" target="_blank" rel="noopener noreferrer">语音出处 · 关于缇宝•缇安•缇宁 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="hyacine" aria-labelledby="peer-hyacine-mydei" hidden>
+        <h4 id="peer-hyacine-mydei">风堇眼中的万敌</h4>
+        <blockquote>「比平日里更健谈一些」</blockquote>
+        <p>万敌受着重伤还能跟医师说笑。风堇回想看诊的情形，才发觉这位平时少言的病人偏在这时话最多。</p>
+        <div class="peer-actions"><button type="button" data-peer="mydei">打开万敌的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/风堇/语音#:~:text=%E6%AF%94%E5%B9%B3%E6%97%A5%E9%87%8C%E6%9B%B4%E5%81%A5%E8%B0%88%E4%B8%80%E4%BA%9B" target="_blank" rel="noopener noreferrer">语音出处 · 关于万敌 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="cipher" aria-labelledby="peer-cipher-aglaea" hidden>
+        <h4 id="peer-cipher-aglaea">赛飞儿眼中的阿格莱雅</h4>
+        <blockquote>「从舞台上跌落的那一刻」</blockquote>
+        <p>谈到阿格莱雅，赛飞儿却说起了台下的人：今天为台上那个人喝彩的观众，也可能正等着看她失足。</p>
+        <div class="peer-actions"><button type="button" data-peer="aglaea">打开阿格莱雅的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/赛飞儿/语音#:~:text=%E4%BB%8E%E8%88%9E%E5%8F%B0%E4%B8%8A%E8%B7%8C%E8%90%BD%E7%9A%84%E9%82%A3%E4%B8%80%E5%88%BB" target="_blank" rel="noopener noreferrer">语音出处 · 关于阿格莱雅 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="cipher" aria-labelledby="peer-cipher-castorice" hidden>
+        <h4 id="peer-cipher-castorice">赛飞儿眼中的遐蝶</h4>
+        <blockquote>「对自己上点心吧」</blockquote>
+        <p>赛飞儿嘴上盼着遐蝶被逗急了能挠她一下。真正让她着急的，是这个好脾气的姑娘太少照顾自己。</p>
+        <div class="peer-actions"><button type="button" data-peer="castorice">打开遐蝶的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/赛飞儿/语音#:~:text=%E5%AF%B9%E8%87%AA%E5%B7%B1%E4%B8%8A%E7%82%B9%E5%BF%83%E5%90%A7" target="_blank" rel="noopener noreferrer">语音出处 · 关于遐蝶 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="phainon" aria-labelledby="peer-phainon-mydei" hidden>
+        <h4 id="peer-phainon-mydei">白厄眼中的万敌</h4>
+        <blockquote>「简单到只剩下故乡」</blockquote>
+        <p>万敌不肯讲心事，白厄却知道他始终惦记着故乡。白厄觉得，自己能和他并肩走下去，或许就是因为懂得这份牵挂。</p>
+        <div class="peer-actions"><button type="button" data-peer="mydei">打开万敌的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/白厄/语音#:~:text=%E7%AE%80%E5%8D%95%E5%88%B0%E5%8F%AA%E5%89%A9%E4%B8%8B%E6%95%85%E4%B9%A1" target="_blank" rel="noopener noreferrer">语音出处 · 关于万敌 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="hysilens" aria-labelledby="peer-hysilens-cerydra" hidden>
+        <h4 id="peer-hysilens-cerydra">海瑟音眼中的刻律德菈</h4>
+        <blockquote>「在王旗上浇油」</blockquote>
+        <p>海瑟音见惯了君主在酒杯里暗算人。说到凯撒，她记得的却是一面点燃的王旗，那股热意仿佛能传到深海。</p>
+        <div class="peer-actions"><button type="button" data-peer="cerydra">打开刻律德菈的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/海瑟音/语音#:~:text=%E5%9C%A8%E7%8E%8B%E6%97%97%E4%B8%8A%E6%B5%87%E6%B2%B9" target="_blank" rel="noopener noreferrer">语音出处 · 关于刻律德菈 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="hysilens" aria-labelledby="peer-hysilens-castorice" hidden>
+        <h4 id="peer-hysilens-castorice">海瑟音眼中的遐蝶</h4>
+        <blockquote>「深海的曲调」</blockquote>
+        <p>海瑟音读过遐蝶的诗，还替它们谱了曲。她盼着重逢那天，可以在宴席上和遐蝶一起唱。</p>
+        <div class="peer-actions"><button type="button" data-peer="castorice">打开遐蝶的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/海瑟音/语音#:~:text=%E6%B7%B1%E6%B5%B7%E7%9A%84%E6%9B%B2%E8%B0%83" target="_blank" rel="noopener noreferrer">语音出处 · 关于遐蝶 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="cerydra" aria-labelledby="peer-cerydra-hysilens" hidden>
+        <h4 id="peer-cerydra-hysilens">刻律德菈眼中的海瑟音</h4>
+        <blockquote>「一张棋谱，一句旋律」</blockquote>
+        <p>刻律德菈和海瑟音很少长谈。一个人留下棋谱，另一个人奏起乐句，她们就能读懂对方的心情。</p>
+        <div class="peer-actions"><button type="button" data-peer="hysilens">打开海瑟音的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/刻律德菈/语音#:~:text=%E4%B8%80%E5%BC%A0%E6%A3%8B%E8%B0%B1%EF%BC%8C%E4%B8%80%E5%8F%A5%E6%97%8B%E5%BE%8B" target="_blank" rel="noopener noreferrer">语音出处 · 关于海瑟音 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="cerydra" aria-labelledby="peer-cerydra-anaxa" hidden>
+        <h4 id="peer-cerydra-anaxa">刻律德菈眼中的那刻夏</h4>
+        <blockquote>「红土拌鱼油」</blockquote>
+        <p>那刻夏给凯撒写了上万字，专谈怎样护理大地兽的毛。她亲自试过，还记得哪一招最能让自己的裙袍少沾毛。</p>
+        <div class="peer-actions"><button type="button" data-peer="anaxa">打开那刻夏的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/刻律德菈/语音#:~:text=%E7%BA%A2%E5%9C%9F%E6%8B%8C%E9%B1%BC%E6%B2%B9" target="_blank" rel="noopener noreferrer">语音出处 · 关于那刻夏 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="evernight" aria-labelledby="peer-evernight-cyrene" hidden>
+        <h4 id="peer-evernight-cyrene">长夜月眼中的昔涟</h4>
+        <blockquote>「粉色头发的少女」</blockquote>
+        <p>提起昔涟，长夜月一本正经地拿发色总结出一条定理，提醒听者可别小看这样的少女。</p>
+        <div class="peer-actions"><button type="button" data-peer="cyrene">打开昔涟的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/长夜月/语音#:~:text=%E7%B2%89%E8%89%B2%E5%A4%B4%E5%8F%91%E7%9A%84%E5%B0%91%E5%A5%B3" target="_blank" rel="noopener noreferrer">语音出处 · 关于昔涟•一 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="evernight" aria-labelledby="peer-evernight-phainon" hidden>
+        <h4 id="peer-evernight-phainon">长夜月眼中的白厄</h4>
+        <blockquote>「空白的起点」</blockquote>
+        <p>白厄每次重新出发，最后却抵达同一处。看着他的轮回，长夜月也问起自己与三月七会迎来怎样的结局。</p>
+        <div class="peer-actions"><button type="button" data-peer="phainon">打开白厄的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/长夜月/语音#:~:text=%E7%A9%BA%E7%99%BD%E7%9A%84%E8%B5%B7%E7%82%B9" target="_blank" rel="noopener noreferrer">语音出处 · 关于白厄 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="danheng" aria-labelledby="peer-danheng-evernight" hidden>
+        <h4 id="peer-danheng-evernight">丹恒•腾荒眼中的长夜月</h4>
+        <blockquote>「与她一同走向未来」</blockquote>
+        <p>丹恒把长夜月、开拓者和自己放在一起谈：他们都会成为三月七回首时记得的人，也都能陪她继续向前。</p>
+        <div class="peer-actions"><button type="button" data-peer="evernight">打开长夜月的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/丹恒•腾荒/语音#:~:text=%E4%B8%8E%E5%A5%B9%E4%B8%80%E5%90%8C%E8%B5%B0%E5%90%91%E6%9C%AA%E6%9D%A5" target="_blank" rel="noopener noreferrer">语音出处 · 关于三月七•长夜月 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="danheng" aria-labelledby="peer-danheng-phainon" hidden>
+        <h4 id="peer-danheng-phainon">丹恒•腾荒眼中的白厄</h4>
+        <blockquote>「当我握住火种时」</blockquote>
+        <p>直到火种落进自己手里，丹恒才切身感到白厄承受了怎样的灼烧。他以无名客的身份向这份坚持致敬。</p>
+        <div class="peer-actions"><button type="button" data-peer="phainon">打开白厄的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/丹恒•腾荒/语音#:~:text=%E5%BD%93%E6%88%91%E6%8F%A1%E4%BD%8F%E7%81%AB%E7%A7%8D%E6%97%B6" target="_blank" rel="noopener noreferrer">语音出处 · 关于白厄 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="cyrene" aria-labelledby="peer-cyrene-evernight" hidden>
+        <h4 id="peer-cyrene-evernight">昔涟眼中的长夜月</h4>
+        <blockquote>「她的心是柔软的」</blockquote>
+        <p>昔涟用带刺的花形容长夜月。想到她和三月本就出自同一颗种子，昔涟也能理解那份想保护别人的心。</p>
+        <div class="peer-actions"><button type="button" data-peer="evernight">打开长夜月的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/昔涟/语音#:~:text=%E5%A5%B9%E7%9A%84%E5%BF%83%E6%98%AF%E6%9F%94%E8%BD%AF%E7%9A%84" target="_blank" rel="noopener noreferrer">语音出处 · 关于长夜月 ↗</a></div>
+      </aside>
+      <aside class="peer-voice" data-voice-owner="cyrene" aria-labelledby="peer-cyrene-danheng" hidden>
+        <h4 id="peer-cyrene-danheng">昔涟眼中的丹恒•腾荒</h4>
+        <blockquote>「可靠的伙伴」</blockquote>
+        <p>昔涟常听开拓者提起丹恒。她从这些话里懂得了开拓者为什么敢一直往前走：身边有人能够托住自己。</p>
+        <div class="peer-actions"><button type="button" data-peer="danheng">打开丹恒•腾荒的档案 →</button>
+          <a href="https://wiki.biligame.com/sr/昔涟/语音#:~:text=%E5%8F%AF%E9%9D%A0%E7%9A%84%E4%BC%99%E4%BC%B4" target="_blank" rel="noopener noreferrer">语音出处 · 关于丹恒•腾荒 ↗</a></div>
+      </aside>
 
-<!-- 宇宙背景 -->
-<div class="aurora" aria-hidden="true"></div>
-<div class="hairline" aria-hidden="true"></div>
-<svg class="backdrop-infinity" viewBox="0 0 1200 520" aria-hidden="true">
-  <path d="M380 260C380 170 300 110 220 110S60 170 60 260s80 150 160 150c130 0 200-300 330-300 80 0 160 60 160 150s-80 150-160 150c-130 0-200-300-330-300z"
-        fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
-</svg>
-<canvas id="starfield" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
-
-<!-- 滚动进度 -->
-<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
-
-<!-- 导航 -->
-<header class="nav" id="nav">
-  <a class="nav-brand" href="#top">
-    <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M20 6C11 6 5 12 5 20s6 14 15 14c13 0 20-28 24-28 9 0 15 6 15 14s-6 14-15 14c-4 0-11-28-24-28z"/></svg>
-    <span>翁法罗斯</span>
-  </a>
-  <nav class="nav-links">
-    <a href="#about">永恒之地</a>
-    <a href="#heirs">十二黄金裔</a>
-    <a href="#lightcones">光锥</a>
-    <a href="#thirteen">第十三位</a>
-  </nav>
-</header>
-
-<!-- 首屏 -->
-<main id="top">
-<section class="hero">
-  <div class="hero-ring" aria-hidden="true"></div>
-  <svg class="infinity" viewBox="0 0 1200 520" aria-hidden="true">
-    <defs>
-      <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%"   stop-color="#f6e3b0" stop-opacity="0"/>
-        <stop offset="25%"  stop-color="#f6e3b0"/>
-        <stop offset="55%"  stop-color="#e0b878"/>
-        <stop offset="80%"  stop-color="#b98fd6"/>
-        <stop offset="100%" stop-color="#b98fd6" stop-opacity="0"/>
-      </linearGradient>
-      <filter id="glow">
-        <feGaussianBlur stdDeviation="6" result="b"/>
-        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-      </filter>
-    </defs>
-    <path class="infinity-path" d="M380 260C380 170 300 110 220 110S60 170 60 260s80 150 160 150c130 0 200-300 330-300 80 0 160 60 160 150s-80 150-160 150c-130 0-200-300-330-300z"/>
-    <path class="infinity-dash" d="M380 260C380 170 300 110 220 110S60 170 60 260s80 150 160 150c130 0 200-300 330-300 80 0 160 60 160 150s-80 150-160 150c-130 0-200-300-330-300z"/>
-    <circle class="wisp" r="4">
-      <animateMotion dur="12s" repeatCount="indefinite" rotate="auto">
-        <mpath href="#infPath"/>
-      </animateMotion>
-    </circle>
-    <path id="infPath" d="M380 260C380 170 300 110 220 110S60 170 60 260s80 150 160 150c130 0 200-300 330-300 80 0 160 60 160 150s-80 150-160 150c-130 0-200-300-330-300z" fill="none" stroke="none"/>
-  </svg>
-
-  <div class="hero-inner">
-    <p class="hero-kicker"><span class="hero-greek">ΑΜΦΟΡΕΥΣ</span><i>·</i>AMPHOREUS</p>
-    <h1 class="hero-title">翁法罗斯</h1>
-    <p class="hero-sub">永 恒 之 地</p>
-    <p class="hero-quote">「泰坦自火中降生，三者开辟天地，三者编织命运，三者捏塑生命，三者引渡灾祸。」</p>
-    <a class="scroll-cue" href="#about">
-      <span>触碰永恒</span>
-      <i></i>
-    </a>
-  </div>
-</section>
-
-<!-- 简介 -->
-<section class="about" id="about" aria-labelledby="aboutTitle">
-  <div class="section-head reveal">
-    <div class="section-meta"><span class="section-greek">ΑΙΩΝ</span><span class="section-code">THE ETERNAL LAND</span></div>
-    <span class="section-tag">Ⅰ · 永恒之地</span>
-    <h2 id="aboutTitle">一个被深空藏起的世界</h2>
-    <p class="section-lead">没有开拓星神到访的足迹，没有星图的坐标。<br/>它被「智识」「记忆」「毁灭」三重命途缠绕，唯有借忆庭之镜，才有幸被望见一眼。</p>
-  </div>
-
-  <div class="about-grid">
-    <article class="about-card reveal">
-      <h3>永夜与黑潮</h3>
-      <p>翁法罗斯曾有过黄金般繁荣的世代，直到黑潮自天外来袭。受染者扭曲、失智、失人，诸神亦逐一疯溃，世界沉入永夜。负世之泰坦刻法勒在神性将失之际献出火种，点亮黎明机器，为圣城奥赫玛留下一线永昼。</p>
-    </article>
-    <article class="about-card reveal">
-      <h3>黄金裔</h3>
-      <p>刻法勒留下神谕：十二位英雄将击落失神的泰坦、回收火种、填补神职。他们流淌着金色的神血，被称为「黄金裔」。若通过火种试炼，便能分得泰坦的力量，攫升为「半神」。</p>
-    </article>
-    <article class="about-card reveal">
-      <h3>逐火之旅</h3>
-      <p>十二位黄金裔自不同的城邦启程，在奥赫玛集结。他们背负各自的命运预言，穿过被黑潮吞没的废墟，走向创世涡心——那是十二火种归位之处，也是世界重新点燃的地方。</p>
-    </article>
-    <article class="about-card reveal">
-      <h3>记忆与轮回</h3>
-      <p>岁月之泰坦欧洛尼斯将浮黎唤作「天父」。岁月是记录翁法罗斯的书页，而有人一次次翻回上一页，发起名为「永劫回归」的死循环。故事由此重复，无数遍，直到有旅人敲响门扉。</p>
-    </article>
-  </div>
-
-  <div class="tri-path reveal">
-    <div class="tri-item" style="--c:#7fb2e8"><b>智识</b><span>求解世界的方程</span></div>
-    <div class="tri-item" style="--c:#b98fd6"><b>记忆</b><span>收藏不被遗忘的往昔</span></div>
-    <div class="tri-item" style="--c:#e08a6a"><b>毁灭</b><span>燃尽旧世，等待新生</span></div>
-  </div>
-</section>
-
-<!-- 十二黄金裔 -->
-<section class="heirs" id="heirs" aria-labelledby="heirsTitle">
-  <div class="section-head reveal">
-    <div class="section-meta"><span class="section-greek">ΔΩΔΕΚΑ</span><span class="section-code">TWELVE CHRYSOS HEIRS</span></div>
-    <span class="section-tag">Ⅱ · 十二黄金裔</span>
-    <h2 id="heirsTitle">流淌金血的十二人</h2>
-    <p class="section-lead">他们各自拥有一枚火种、一句预言，与一张被命运写好的结局。<br/>点击卡面，读一读他们留在世上的名字。</p>
-  </div>
-  <div class="heir-grid" id="heirGrid"></div>
-</section>
-
-<!-- 光锥 -->
-<section class="cones" id="lightcones" aria-labelledby="conesTitle">
-  <div class="section-head reveal">
-    <div class="section-meta"><span class="section-greek">ΦΩΣ</span><span class="section-code">LIGHT CONES</span></div>
-    <span class="section-tag">Ⅲ · 光锥</span>
-    <h2 id="conesTitle">命途在光里留下的形状</h2>
-    <p class="section-lead">光锥是命途在世间投下的剪影。<br/>十二位黄金裔的行迹，凝成了十二张卡面。</p>
-  </div>
-  <div class="cone-rail" id="coneRail"></div>
-</section>
-
-<!-- 第十三位 -->
-<section class="thirteen" id="thirteen" aria-labelledby="thirteenTitle">
-  <div class="section-head reveal">
-    <div class="section-meta"><span class="section-greek">ΤΡΕΙΣ ΚΑΙ ΔΕΚΑ</span><span class="section-code">THE THIRTEENTH</span></div>
-    <span class="section-tag">Ⅳ · 未被写下的名字</span>
-    <h2 id="thirteenTitle">「第十三个归来，仍旧是第一个」</h2>
-    <p class="section-lead">远古的历石上刻着这样一句话。<br/>在十二位黄金裔之外，还有一个几乎被从世界里抹去的名字。</p>
-  </div>
-
-  <div class="flip-wrap reveal">
-    <button class="flip-card" id="flipCard" aria-label="翻开第十三位">
-      <span class="flip-inner">
-        <span class="flip-face flip-front">
-          <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M36 12C20 12 8 24 8 40s12 28 28 28c26 0 32-56 54-56 16 0 28 12 28 28s-12 28-28 28c-22 0-28-56-54-56z"/></svg>
-          <em>第十三位</em>
-          <b>点 击 翻 开</b>
-        </span>
-        <span class="flip-face flip-back">
-          <img src="assets/lightcones/cyrene.webp" alt="昔涟的光锥" loading="lazy" />
-          <span class="flip-meta">
-            <em>昔涟 · Cyrene</em>
-            <b>「往昔的涟漪」</b>
-            <i>汝将收梢于花开时，一如终结诞下起始。</i>
-          </span>
-        </span>
-      </span>
-    </button>
-    <p class="flip-note">点击卡面，翻开那页没有写进史书的记忆。</p>
-  </div>
-</section>
-</main>
-
-<!-- 页脚 -->
-<footer class="foot">
-  <div class="foot-inf">∞</div>
-  <p class="foot-line">愿此行，终抵群星。</p>
-  <p class="foot-meta">翁法罗斯 · AMPHOREUS　|　非官方同人主题站　|　v1.0</p>
-  <p class="foot-note">设定与角色版权归米哈游 / HoYoverse 所有。本站仅作同人展示，不用于任何商业用途。</p>
-</footer>
-
-<!-- 回到顶部 -->
-<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
-</button>
-
-<!-- 详情弹层 -->
-<div class="modal" id="modal" aria-hidden="true">
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalName">
-    <button class="modal-close" data-close aria-label="关闭">×</button>
-    <div class="modal-visual">
-      <img class="modal-blur" id="modalBlur" alt="" aria-hidden="true" />
-      <img class="modal-photo" id="modalPhoto" alt="" />
-    </div>
-    <div class="modal-body">
-      <p class="modal-index" id="modalIndex"></p>
-      <h3 class="modal-name" id="modalName"></h3>
-      <p class="modal-en" id="modalEn"></p>
-      <p class="modal-title" id="modalTitle"></p>
-      <div class="modal-tags" id="modalTags"></div>
-      <blockquote class="modal-quote" id="modalQuote"></blockquote>
-      <p class="modal-detail" id="modalDetail"></p>
-      <div class="modal-prophecy">
-        <span>命运预言</span>
-        <p id="modalProphecy"></p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script src="js/data.js"></script>
-<script src="js/starfield.js"></script>
-<script src="js/modal.js"></script>
-<script src="js/render.js"></script>
-<script src="js/effects.js"></script>
-<script src="js/main.js"></script>
-</body>
-</html>
+      <div class="modal-tags" id="modalTags"></div>
+      <blockquote class="modal-quote" id="modalQuote"></blockquote>
+      <p class="modal-detail" id="modalDetail"></p>
+      <div class="modal-prophecy">
+        <span>命运预言</span>
+        <p id="modalProphecy"></p>
+      </div>
+      <section class="modal-cone-guide" id="modalConeStory" aria-labelledby="modalConeStoryTitle" hidden>
+        <h4 id="modalConeStoryTitle">游戏内光锥故事 · 梗概</h4>
+        <p id="modalConeStoryText"></p>
+        <div class="peer-actions">
+          <button type="button" id="modalConeProfile" data-peer></button>
+          <a id="modalConeSource" target="_blank" rel="noopener noreferrer">阅读游戏原文 · 星穹铁道 BWIKI ↗</a>
+        </div>
+      </section>
+      <aside class="modal-cone-guide" id="modalConeGuide" aria-labelledby="modalConeGuideTitle" hidden>
+        <h4 id="modalConeGuideTitle"></h4>
+        <p id="modalConeGuideText"></p>
+        <a id="modalConeGuideLink" href="#echoes">接着读编年史 ↗</a>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/starfield.js"></script>
+<script src="js/modal.js"></script>
+<script src="js/render.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/main.js"></script>
+<dialog class="eternity-dialog" id="mem-eternity" aria-labelledby="mem-eternity-title" aria-describedby="mem-eternity-brief">
+  <header class="eternity-head">
+    <div>
+      <p class="eternity-kicker">翁法罗斯 / 故事之外</p>
+      <h2 id="mem-eternity-title" tabindex="-1" autofocus>「岁月彼岸」一页永恒</h2>
+      <p id="mem-eternity-brief">循着迷迷的脚印，走访三处锚点。没有固定顺序。</p>
+    </div>
+    <button type="button" data-eternity-close class="eternity-close" aria-label="离开一页永恒，回到逐火星图">×</button>
+  </header>
+  <div class="eternity-scene">
+    <img class="eternity-panorama" src="assets/page-of-eternity-panorama.jpg" width="2001" height="786" alt="花木掩映的露台、喷泉庭院与星穹下的观景亭，沿云间步道相连。" decoding="async" loading="lazy" />
+    <svg viewBox="0 0 640 260" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="mem-route"><stop stop-color="#ffd29c"/><stop offset=".5" stop-color="#d5a2ff"/><stop offset="1" stop-color="#96c8ff"/></linearGradient>
+        <radialGradient id="mem-gate"><stop stop-color="#f3c0ff" stop-opacity=".43"/><stop offset="1" stop-color="#edb6ff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="320" cy="117" rx="210" ry="85" class="eternity-orbit"/>
+      <ellipse cx="320" cy="117" rx="244" ry="106" class="eternity-orbit" stroke-dasharray="2 5"/>
+      <circle cx="320" cy="93.6" r="79" fill="url(#mem-gate)"/>
+      <path class="eternity-route" d="M134.4 171.6C190 173 243 139 320 93.6S459 108 505.6 156"/>
+      <path class="eternity-route-glow" d="M134.4 171.6C190 173 243 139 320 93.6S459 108 505.6 156"/>
+      <g class="eternity-dust"><circle cx="66" cy="61" r="1.5"/><circle cx="179" cy="90" r="2"/><circle cx="237" cy="52" r="1"/><circle cx="410" cy="52" r="1.5"/><circle cx="543" cy="94" r="2"/><circle cx="484" cy="209" r="1"/><circle cx="275" cy="217" r="2"/><circle cx="386" cy="178" r="1"/><circle cx="585" cy="194" r="1.5"/></g>
+    </svg>
+  </div>
+  <div class="eternity-destinations" role="group" aria-label="一页永恒的三个锚点">
+    <button type="button" class="eternity-stop" data-stop="garden" data-note="先停一会儿。花在晒太阳，迷迷也要晒一晒耳朵！" aria-pressed="false" style="--x:18%;--y:65%;--stop:#ffdbad">
+      <span class="eternity-gem" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12c-9-4-6-10 0-5 6-5 9 1 0 5Zm0 0c9 4 6 10 0 5-6 5-9-1 0-5Z"/></svg></span>
+      <span class="eternity-stop-name">煦光圃园</span><span class="eternity-number" aria-hidden="true">01</span>
+    </button>
+    <button type="button" class="eternity-stop" data-stop="court" data-note="脚步放轻一点。梦还没醒，听，好像有什么在风里响。" aria-pressed="false" style="--x:50%;--y:43%;--stop:#f4bbff">
+      <span class="eternity-gem" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V10a7 7 0 0 1 14 0v10M9 20V10a3 3 0 0 1 6 0v10M3 20h18"/></svg></span>
+      <span class="eternity-stop-name">渐梦庭院</span><span class="eternity-number" aria-hidden="true">02</span>
+    </button>
+    <button type="button" class="eternity-stop" data-stop="dome" data-note="这里的星星好低呀。你记下一颗，迷迷就能记住今天。" aria-pressed="false" style="--x:84%;--y:56%;--stop:#acdcff">
+      <span class="eternity-gem" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10Z"/></svg></span>
+      <span class="eternity-stop-name">垂星穹顶</span><span class="eternity-number" aria-hidden="true">03</span>
+    </button>
+  </div>
+  <div class="eternity-bottom">
+  <div class="eternity-guide">
+    <img src="assets/mem-official-expectant.png" alt="" width="144" height="144" decoding="async" />
+    <div class="eternity-live" aria-live="polite" aria-atomic="true">
+      <p class="eternity-kicker">迷迷领路 <span data-eternity-count>0 / 3</span></p>
+      <p data-eternity-note>迷？沿着这条光带走吧。有三处可以停下来看看。</p>
+    </div>
+  </div>
+  <div class="eternity-keepsake" hidden>
+    <p class="eternity-kicker">散步完成 · 留在岁月彼岸的旅笺</p>
+    <p>今天没有要赶的路。只是有一颗星，记住了我们一起散步。</p>
+    <button type="button" data-eternity-close class="eternity-return">跟迷迷回翁法罗斯 <span aria-hidden="true">↗</span></button>
+  </div>
+  <footer class="eternity-footer">
+    <span>同人场景插画 · 锚点为示意位置</span>
+    <button type="button" class="eternity-reset" hidden>再散步一次 ↻</button>
+  </footer>
+  </div>
+</dialog>
+<script src="js/trail-map.js"></script>
+<script src="js/mem-eternity.js"></script>
+<script src="js/chronicle-reading.js"></script>
+<script src="js/cyrene-epilogue.js"></script>
+</body>
+</html>

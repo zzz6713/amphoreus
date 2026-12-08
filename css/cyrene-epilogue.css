@@ -1,0 +1,50 @@
+/* 昔涟尾声：保留原翻牌，不引入额外动画或素材。 */
+.cyrene-pages{--cyrene-rose:#edc0d5;--cyrene-paper:#f7eaf0;max-width:43rem;margin:clamp(42px,8vw,84px) auto 0;text-align:left;scroll-margin-top:86px}
+.cyrene-pages[hidden],.cyrene-open-link[hidden]{display:none}
+.cyrene-open-link{color:#edc0d5;text-decoration:underline;text-underline-offset:.3em;white-space:nowrap}
+.cyrene-memory-head{text-align:center;margin-bottom:26px}
+.cyrene-memory-kicker{display:flex;justify-content:center;align-items:center;gap:12px;color:var(--cyrene-rose);font:12px var(--display);letter-spacing:.22em;margin:0 0 12px}
+.cyrene-memory-head h3{font:500 clamp(24px,4vw,36px)/1.3 var(--display);margin:0;color:var(--cyrene-paper)}
+.cyrene-memory-head h3+p{margin:12px 0 0;color:#d4c5d0;font-size:14px}
+.cyrene-memory-leaves{border:1px solid rgba(237,192,213,.25);border-radius:17px;padding:clamp(9px,2vw,17px);background:linear-gradient(155deg,#292034d8,#111322e8 74%);display:grid;gap:9px}
+.cyrene-memory-leaf{border:1px solid rgba(237,192,213,.18);border-radius:10px;min-width:0;background:#100f1e96}
+.cyrene-memory-leaf[open]{border-color:rgba(237,192,213,.44)}
+.cyrene-memory-leaf summary{list-style:none;display:grid;grid-template-columns:37px minmax(0,1fr) 20px;gap:11px;align-items:center;min-height:56px;padding:9px clamp(12px,2vw,20px);cursor:pointer;border-radius:10px}
+.cyrene-memory-leaf summary::-webkit-details-marker{display:none}
+.cyrene-memory-leaf summary:hover{background:rgba(237,192,213,.06)}
+.cyrene-leaf-number,.cyrene-leaf-toggle{color:var(--cyrene-rose);font:13px var(--display)}
+.cyrene-memory-leaf summary strong{display:block;color:var(--cyrene-paper);font-weight:500;font-size:16px}
+.cyrene-memory-leaf summary small{display:block;color:#ccb8c7;font-size:12px;margin-top:2px;line-height:1.4}
+.cyrene-leaf-toggle{text-align:center}
+.cyrene-leaf-toggle::before{content:"+"}
+.cyrene-memory-leaf[open] .cyrene-leaf-toggle::before{content:"−"}
+.cyrene-memory-spoiler summary small{color:#f4c6a4}
+.cyrene-leaf-body{padding:0 clamp(14px,5vw,54px) 15px;color:#e2d7e2;font-size:14px;line-height:1.85}
+.cyrene-leaf-body p{margin:4px 0 9px}
+.cyrene-leaf-body a,.cyrene-return a{display:inline-flex;align-items:center;gap:5px;min-height:44px;color:var(--cyrene-rose);text-decoration:underline;text-underline-offset:4px;line-height:1.45}
+.cyrene-return{margin:25px 0 0;text-align:center}
+.cyrene-return p{margin:0;color:#d4c5d0;font-size:13px}
+.cyrene-return a{justify-content:center;margin-top:7px;padding:8px 18px;border:1px solid rgba(237,192,213,.34);border-radius:999px;text-decoration:none;background:rgba(237,192,213,.07)}
+.cyrene-return a:hover{background:rgba(237,192,213,.14)}
+.cyrene-pages :focus-visible,.cyrene-open-link:focus-visible{outline:2px solid #edc0d5;outline-offset:3px}
+.trail-story{scroll-margin-top:88px}
+
+/* 原生弹窗保留键盘焦点约束和 Esc；手机正文可在弹窗内滚动。 */
+.cyrene-dialog{
+  position:fixed;inset:0;margin:auto;width:min(45rem,calc(100% - 24px));max-width:none;height:fit-content;
+  max-height:calc(100vh - 26px);max-height:calc(100dvh - 26px);padding:0;overflow:hidden;
+  box-sizing:border-box;border:1px solid #ad82999c;border-radius:21px;color:#f7eaf0;
+  background:radial-gradient(ellipse at 50% 0,#322338 0%,#1b172a 45%,#101221 100%);
+  box-shadow:0 24px 110px #03030cbb;
+}
+.cyrene-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.cyrene-dialog::backdrop{background:rgba(6,7,15,.77);backdrop-filter:blur(4px)}
+html:has(.cyrene-dialog[open]){overflow:hidden}
+.cyrene-dialog .cyrene-pages{max-width:none;min-height:0;overflow:auto;overscroll-behavior:contain;margin:0;padding:0 clamp(12px,4vw,26px) 20px}
+.cyrene-dialog-close{justify-self:end;min-height:44px;min-width:58px;margin:4px 9px 0;padding:3px 10px;color:#f5d7e6;font-size:13px;border-radius:9px}
+.cyrene-dialog-close:hover,.cyrene-dialog-close:focus-visible{background:#e8a7c11a;outline:1px solid #edc0d5}
+.cyrene-dialog .cyrene-memory-head{margin-bottom:17px}
+.cyrene-dialog .cyrene-return{margin-top:16px}
+.cyrene-leaf-links{display:flex;flex-wrap:wrap;gap:0 15px}
+@media(max-width:480px){.cyrene-dialog{border-radius:14px}.cyrene-dialog .cyrene-memory-head h3{font-size:24px}}
+

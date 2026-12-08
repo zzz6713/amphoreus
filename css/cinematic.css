@@ -1,0 +1,178 @@
+/* 首屏：星图、光环与黄金纪标题共用同一个舞台。 */
+.nav{
+  background:rgba(10,12,30,.72); border-bottom-color:rgba(136,158,239,.09);
+  padding:17px clamp(22px,3vw,58px);
+}
+.nav-brand small{ font-size:9px; letter-spacing:.2em; color:#8f98af; }
+.nav-register{ display:none; font:10px/1 var(--display); letter-spacing:.21em; color:#8f98af; justify-self:end; }
+@media (min-width:1040px){
+  .nav{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); }
+  .nav-brand{ justify-self:start; }
+  .nav-register{ display:block; }
+}
+@media (max-width:420px){ .nav-brand small{ display:none; } }
+.hero-cinematic{
+  min-height:100svh;
+  padding:clamp(70px,11svh,115px) clamp(18px,4vw,46px) clamp(86px,10svh,110px);
+}
+.hero-cinematic::before{
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(7,9,26,.42),transparent 28%),
+    radial-gradient(ellipse 52% 53% at 30% 35%,rgba(44,109,166,.49),transparent 96%),
+    radial-gradient(ellipse 33% 76% at 54% 42%,rgba(78,78,172,.56),transparent 93%),
+    radial-gradient(ellipse 52% 41% at 77% 56%,rgba(120,63,133,.46),transparent 96%),
+    rgba(10,12,34,.44);
+  background-size:108% 106%; background-repeat:no-repeat; background-position:50% 49%;
+  -webkit-mask-image:linear-gradient(to bottom,#000 59%,rgba(0,0,0,.79) 73%,rgba(0,0,0,.32) 87%,rgba(0,0,0,.06) 96%,transparent);
+          mask-image:linear-gradient(to bottom,#000 59%,rgba(0,0,0,.79) 73%,rgba(0,0,0,.32) 87%,rgba(0,0,0,.06) 96%,transparent);
+}
+/* A sheer nebula bridges both sections; the global starfield remains visible. */
+.hero-cinematic + section.about{ max-width:none; }
+.hero-cinematic + section.about .tri-path{ max-width:1052px; margin-inline:auto; }
+.hero-cinematic + section.about::before{
+  display:block; pointer-events:none;
+  top:calc(-1 * clamp(90px,17svh,190px)); left:0; right:0;
+  height:clamp(240px,43svh,460px);
+  background:
+    radial-gradient(ellipse 47% 49% at 66% 42%,rgba(66,75,153,.17),rgba(46,58,112,.06) 60%,transparent 100%),
+    radial-gradient(ellipse 42% 47% at 29% 48%,rgba(35,87,133,.12),transparent 100%);
+}
+.hero-cinematic .hero-art{ height:clamp(172px,40vw,290px); }
+.hero-cinematic .hero-art::before{
+  width:min(1920px,94vw); height:min(76svh,65vw);
+  background:
+    radial-gradient(ellipse 43% 31% at 50% 50%,transparent 89%,rgba(131,133,230,.06) 95%,rgba(141,143,234,.19) 99%,rgba(127,125,223,.07) 103%,transparent 112%),
+    radial-gradient(ellipse 44% 35% at 51% 52%,transparent 76%,rgba(118,117,205,.07) 89%,transparent 108%),
+    radial-gradient(ellipse 39% 45% at 43% 44%,rgba(72,107,214,.38),transparent 100%),
+    radial-gradient(ellipse 40% 36% at 66% 63%,rgba(138,70,166,.32),transparent 98%);
+  transform:translate(-50%,-50%) rotate(-5deg);
+}
+.hero-chart{
+  position:absolute; top:51%; left:50%; width:min(1980px,145vw); height:auto; max-width:none;
+  transform:translate(-50%,-50%); opacity:.75;
+  -webkit-mask-image:radial-gradient(ellipse 58% 54% at 50% 50%,#000 36%,transparent 100%);
+          mask-image:radial-gradient(ellipse 58% 54% at 50% 50%,#000 36%,transparent 100%);
+}
+.hero-cinematic .hero-kicker{
+  gap:12px; justify-content:center; margin:0 0 12px;
+  color:#c1c5dd; font-size:clamp(9px,1vw,12px); letter-spacing:.18em;
+}
+.hero-cinematic .hero-kicker .hero-greek{ font-size:inherit; text-indent:0; letter-spacing:.22em; }
+.hero-cinematic .hero-kicker i,.hero-era::before{
+  display:block; flex:none; width:clamp(20px,2.8vw,48px); height:1px; background:#e4c781;
+}
+.hero-era{
+  display:flex; justify-content:center; align-items:center; gap:13px;
+  margin:0 0 clamp(15px,3svh,30px); color:#dcc181;
+  font-size:clamp(11px,1.05vw,14px); letter-spacing:.08em;
+}
+.hero-era::before{ content:""; opacity:.8; }
+.hero-cinematic .hero-title{
+  display:grid; justify-items:center; gap:.12em; width:auto; max-width:100%;
+  font-size:clamp(41px,11vw,77px); line-height:1.04; letter-spacing:.055em;
+  background:none; color:#f3e2af; text-indent:0;
+  filter:drop-shadow(0 4px 28px rgba(31,27,108,.37));
+}
+.hero-title-world,.hero-title-heirs{
+  display:block; width:max-content; max-width:100%;
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.hero-title-world{ background-image:linear-gradient(103deg,#b2e7f4 0%,#9facef 34%,#cb9ae3 65%,#f4e4ad 100%); }
+.hero-title-heirs{ background-image:linear-gradient(118deg,#f8e9a9,#d2ae62 59%,#fae7a2); }
+.hero-notes{
+  display:grid; gap:12px; width:min(100%,560px); margin:clamp(21px,4svh,43px) auto 0;
+  padding-top:clamp(14px,2.5svh,28px); border-top:1px solid rgba(225,205,154,.38);
+}
+.hero-cinematic .hero-quote{
+  margin:0; max-width:none; font-family:var(--serif); color:#d6d5e5; letter-spacing:.04em;
+  font-size:clamp(12px,1.08vw,15px); line-height:1.95;
+}
+.hero-index{ display:none; }
+.hero-cinematic .scroll-cue{
+  flex-direction:row; align-items:center; gap:11px; margin-top:clamp(15px,4svh,41px);
+  padding:12px 0; border-bottom:1px solid rgba(223,191,126,.28); color:#e0c786;
+  text-indent:0; letter-spacing:.13em;
+}
+.hero-cinematic .scroll-cue small{
+  font:10px/1 var(--display); letter-spacing:.18em; color:#a7acc3;
+}
+.hero-cinematic .scroll-cue small:first-child{ color:#d4ba76; }
+.hero-cinematic .scroll-cue i{
+  width:clamp(18px,3vw,47px); height:1px; background:linear-gradient(90deg,#e3c973,rgba(227,201,115,.3));
+}
+.hero-cinematic .scroll-cue i::after{ display:none; }
+.hero-cinematic .scroll-cue:hover,.hero-index:hover{ color:#fff5cd; border-color:#e8d48b; }
+.hero-cinematic a:focus-visible{ outline:2px solid #b7ddff; outline-offset:5px; }
+
+@media (min-width:900px) and (min-height:600px){
+  .hero-cinematic{
+    align-items:flex-start; justify-content:flex-end;
+    padding:98px clamp(30px,2.8vw,65px) clamp(118px,13svh,152px);
+  }
+  .hero-cinematic .hero-art{ top:42.26svh; height:0; }
+  .hero-cinematic .hero-art::before,.hero-cinematic .hero-art .infinity,.hero-chart{ left:55.95vw; top:0; }
+  .hero-cinematic .hero-art .infinity{ width:min(78.52vw,151svh); }
+  .hero-cinematic .hero-inner{ width:min(100%,880px); text-align:left; }
+  .hero-cinematic .hero-kicker,.hero-era{ justify-content:flex-start; }
+  .hero-cinematic .hero-title{
+    justify-items:start; font-size:clamp(64px,min(7.9vw,14.4svh),155px);
+    gap:.14em; letter-spacing:.06em;
+  }
+  .hero-notes{
+    width:min(100%,48vw,860px); margin-left:0; margin-right:0;
+    grid-template-columns:minmax(0,1fr) minmax(126px,.41fr); gap:clamp(20px,4vw,73px); margin-top:clamp(20px,3svh,30px); padding-top:clamp(14px,2svh,19px);
+  }
+  .hero-cinematic .scroll-cue{ margin-top:clamp(14px,2.1svh,23px); }
+  .hero-index{
+    display:grid; justify-items:start; align-content:start; gap:9px;
+    border-left:1px solid rgba(226,198,125,.25); padding-left:clamp(14px,1.5vw,28px);
+    color:#e0c684; font:10px/1.2 var(--display); letter-spacing:.19em;
+  }
+  .hero-index small{ color:#a9acc3; font-size:8px; }
+  .hero-index b{ color:#d7cdba; font:400 12px/1.4 var(--sans); letter-spacing:.08em; }
+}
+@media (min-width:900px) and (min-height:600px) and (max-height:730px){
+  .hero-cinematic{ padding-bottom:112px; }
+  .hero-cinematic .hero-title{ font-size:clamp(58px,min(7vw,12.2svh),110px); }
+  .hero-notes{ margin-top:18px; padding-top:14px; }
+  .hero-era{ margin-bottom:14px; }
+  .hero-cinematic .scroll-cue{ margin-top:14px; }
+}
+@media (max-width:480px){
+  .hero-cinematic .hero-art{ height:clamp(138px,40vw,200px); }
+  .hero-notes{ width:min(92%,400px); }
+  .hero-cinematic .hero-title{ gap:.09em; }
+}
+
+@media (min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .hero-cinematic .hero-art .infinity{
+    /* Translate first so the mouse-controlled perspective pivots at the ring center. */
+    transform:translate(-50%,-50%) perspective(730px) rotateX(var(--hero-tilt-x,0deg)) rotateY(var(--hero-tilt-y,0deg));
+  }
+}
+
+/* Slow, independent movement behind the crystal. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-cinematic::before {
+    animation: nebula-drift 34s ease-in-out -13s infinite alternate;
+  }
+  .hero-cinematic .hero-art::before {
+    animation: orbital-haze 25s ease-in-out -9s infinite alternate;
+  }
+  .hero-cinematic .hero-chart {
+    animation: chart-precession 48s ease-in-out -23s infinite alternate;
+  }
+}
+@keyframes nebula-drift {
+  from { background-position:24% 29%; }
+  to   { background-position:77% 67%; }
+}
+@keyframes orbital-haze {
+  from { transform: translate(-50%, -50%) rotate(-8deg) scaleY(.96); }
+  to   { transform: translate(-50%, -50%) rotate(-2deg) scaleY(1.04); }
+}
+@keyframes chart-precession {
+  from { transform: translate(-50%, -50%) rotate(1.6deg); }
+  to   { transform: translate(-50%, -50%) rotate(-1.6deg); }
+}

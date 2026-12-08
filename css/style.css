@@ -8,8 +8,9 @@
    https://localhost 本地静态站，@import 的开销可以忽略
    ========================================================================== */
 @import url("../assets/fonts/cinzel.css");
-@import url("../assets/fonts/zcool.css");
 @import url("base.css");
 @import url("layout.css");
 @import url("components.css");
 @import url("effects.css");
+@import url("score.css");
+@import url("cinematic.css");
