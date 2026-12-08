@@ -106,3 +106,18 @@
 .scoreDock--official li a{display:block;padding:8px 2px;color:#c9e7ff;font-size:13px}
 .scoreDock--official p{margin:3px 12px 12px}
 .scoreDock--official summary:focus-visible,.scoreDock--official a:focus-visible{outline:2px solid #a8dcff;outline-offset:2px}
+
+
+/* Public Pages: official streaming player (local audio controls are unchanged). */
+.scoreDock--stream{width:min(390px, calc(100vw - 36px));max-height:calc(100vh - 36px);overflow:auto;overscroll-behavior:contain}
+.scoreDock--stream:has(details:not([open])){width:max-content}
+.scoreDock--stream summary{cursor:pointer;position:sticky;top:0;z-index:1}
+.scoreDock--stream ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0;padding:0 12px 8px;list-style:none}
+.scoreDock--stream li a{display:block;padding:6px 8px;border-radius:6px;text-decoration:none;overflow-wrap:anywhere}
+.scoreDock--stream li a[aria-current="true"]{color:#f1fbff;background:#24334b;box-shadow:inset 0 0 0 1px #accdea88}
+.scoreDock--stream .scoreStream-frame{margin:0 12px}
+.scoreDock--stream iframe{display:block;width:100%;height:clamp(200px, 54vw, 225px);border:0;border-radius:6px;background:#05060d}
+.scoreDock--stream .scoreStream-credit,.scoreDock--stream .scoreStream-hint{padding:5px 12px 8px;margin:0;font-size:12px;line-height:1.45;color:#bdc9dc}
+.scoreDock--stream .scoreStream-hint a{text-decoration:underline}
+
+.scoreDock--stream .scoreStream-source{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
