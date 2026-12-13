@@ -1,0 +1,26 @@
+/* Keep native details and animate only an explicit press of its summary. */
+@supports selector(details::details-content) and (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete){
+  @media (prefers-reduced-motion: no-preference){
+    details::details-content{
+      interpolate-size:allow-keywords;
+      block-size:0;
+      opacity:0;
+    }
+    details[open]::details-content{
+      block-size:auto;
+      opacity:1;
+    }
+    details[data-disclosure-motion]::details-content{
+      overflow:clip;
+      transition:
+        block-size var(--disclosure-duration) cubic-bezier(.28,.68,.25,1),
+        opacity var(--disclosure-duration) ease-out,
+        content-visibility var(--disclosure-duration) allow-discrete;
+    }
+    details[data-disclosure-motion="opening"]{--disclosure-duration:340ms}
+    details[data-disclosure-motion="closing"]{--disclosure-duration:280ms}
+  }
+  @media (min-width:900px) and (prefers-reduced-motion: no-preference){
+    .echoArchive-grid>.echoArchive-entry[data-disclosure-motion="closing"]{grid-column:1/-1}
+  }
+}

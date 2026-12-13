@@ -19,12 +19,29 @@
 .route-choice-side small{color:#b2bed7}
 .route-choice:hover,.route-choice:focus-visible{border-color:#f1d59c;background-color:#302638}
 .route-choice:focus-visible,.world-notes summary:focus-visible,.lore-index a:focus-visible,.trail-switch:focus-visible{outline:2px solid #f1d59c;outline-offset:4px}
-.world-notes{max-width:980px;margin:15px auto 0}
-.world-notes summary{
-  width:fit-content;min-height:44px;margin-inline:auto;padding:10px 0;color:#d1ba8e;
-  cursor:pointer;font-size:12px;text-align:center
+.world-notes{max-width:980px;margin:15px auto 0;scroll-margin-top:16px}
+.world-notes-toggle{
+  box-sizing:border-box;display:flex;align-items:center;gap:12px;list-style:none;
+  width:100%;max-width:600px;min-height:68px;margin-inline:auto;
+  padding:12px clamp(12px,3vw,20px);border:1px solid #ad926b88;border-radius:12px;
+  background:linear-gradient(115deg,#201d2def,#121726eb);
+  color:#f4deaf;cursor:pointer;text-align:left
 }
-.world-notes summary span{margin-inline-start:6px;color:#a6abc0}
+.world-notes-toggle::-webkit-details-marker{display:none}
+.world-notes-toggle:hover,.world-notes[open]>.world-notes-toggle{border-color:#d4b87da6;background:#222035}
+.world-notes-copy{display:grid;gap:4px;flex:1;min-width:0}
+.world-notes-copy strong{font-size:15px;font-weight:600;line-height:1.35}
+.world-notes-copy small{color:#bcc6dc;font-size:12px;line-height:1.45}
+.world-notes-action{
+  flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px;
+  border-radius:7px;background:#f2c9851c;color:#f8e2b1;font-size:12px;white-space:nowrap
+}
+.world-notes-chevron{
+  width:6px;height:6px;margin-top:-3px;transform:rotate(45deg);
+  border-right:1px solid currentColor;border-bottom:1px solid currentColor
+}
+.world-notes[open] .world-notes-chevron{transform:rotate(225deg);margin-top:3px}
+.world-notes:not([open]) .world-notes-less,.world-notes[open] .world-notes-more{display:none}
 .world-notes[open] .about-grid{margin-top:14px}
 .world-notes .about-card,.world-notes .tri-path{opacity:1;transform:none}
 #about + .trail-map{padding-top:clamp(26px,4vw,56px)}

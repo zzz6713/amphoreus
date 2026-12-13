@@ -52,3 +52,58 @@
 .peer-actions a,.peer-actions button{display:inline-flex;align-items:center;min-height:44px;font:inherit;font-size:13px;text-underline-offset:4px}
 .peer-actions button{padding:0;color:var(--gold-soft)}
 .peer-actions a{color:#b8cbe0;text-decoration:underline}
+
+/* A compact entry to the chronicle; the version cards are unchanged inside. */
+#echoes{padding-block:clamp(52px,8vw,108px)}
+#echoes>.section-head{margin-bottom:clamp(20px,3.4vw,40px)}
+.chronicle-fold{
+  margin-inline:auto;border:1px solid #ead19a3d;border-radius:16px;
+  background:linear-gradient(135deg,#1b2038e8,#101220ea 65%,#1b1625e5);
+}
+.chronicle-fold-toggle{
+  list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;
+  min-height:76px;padding:14px clamp(12px,3vw,26px);border-radius:15px;
+}
+.chronicle-fold-toggle::-webkit-details-marker{display:none}
+.chronicle-fold-toggle:hover{background:#efd59d0b}
+.chronicle-fold-copy{flex:1;min-width:0;display:grid;gap:5px}
+.chronicle-fold-copy strong{color:var(--gold-soft);font:500 clamp(16px,2vw,22px)/1.4 var(--serif)}
+.chronicle-fold-copy small{color:#bac4d8;font-size:12px}
+.chronicle-fold-label{color:var(--gold-soft);font-size:12px;white-space:nowrap}
+.chronicle-fold-icon{
+  flex:none;width:8px;height:8px;border-right:1px solid currentColor;
+  border-bottom:1px solid currentColor;color:var(--gold-soft);transform:rotate(45deg);
+  margin:0 3px 4px 0;
+}
+.chronicle-fold[open]>.chronicle-fold-toggle .chronicle-fold-icon{transform:rotate(225deg);margin-bottom:0;margin-top:4px}
+.chronicle-fold:not([open]) .chronicle-fold-open,.chronicle-fold[open] .chronicle-fold-closed{display:none}
+.chronicle-fold[open]>.chronicle-fold-toggle{border-bottom:1px solid #ead19a24;border-radius:15px 15px 0 0}
+.chronicle-fold>.chronicle-jump{margin:16px auto}
+.chronicle-fold>.echoArchive-grid{padding:0 clamp(8px,2vw,18px) clamp(8px,2vw,18px)}
+
+/* Official version art in an expanded story; keep the closed chapter grid compact. */
+.chronicle-feature{display:grid;min-width:0;grid-template-columns:minmax(0,1fr);row-gap:10px}
+.echoArchive-body .chronicle-feature-lead{margin:0;line-height:1.65}
+.chronicle-feature-story{min-width:0}
+.chronicle-version-art{
+  min-width:0;margin:0;padding:5px 5px 0;border-radius:10px;
+  border:1px solid #b5c7ed32;background:#0e1322
+}
+.chronicle-version-art>a{display:block;border-radius:6px}
+.chronicle-version-art img{display:block;inline-size:100%;block-size:auto;border-radius:6px}
+.chronicle-version-art figcaption{display:flex;justify-content:flex-end}
+.chronicle-version-art figcaption a{
+  display:inline-flex;align-items:center;min-height:34px;padding-inline:7px;
+  color:#c6d4ec;font-size:11px;text-decoration:underline;text-underline-offset:3px
+}
+.chronicle-version-art a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+@media(min-width:900px){
+  .echoArchive-grid>.echoArchive-entry[open]{grid-column:1/-1}
+  .chronicle-feature{
+    grid-template-columns:minmax(0,1.34fr) minmax(0,1fr);
+    grid-template-areas:"lead art" "story art";align-items:start;column-gap:clamp(16px,2vw,28px)
+  }
+  .chronicle-feature-lead{grid-area:lead}
+  .chronicle-version-art{grid-area:art}
+  .chronicle-feature-story{grid-area:story}
+}

@@ -4,28 +4,53 @@
   const archive = document.getElementById('echoes');
   if (!archive) return;
 
+  const fold = document.getElementById('chronicle-fold');
   const jumps = Array.from(archive.querySelectorAll('.chronicle-jump a'));
-  const details = Array.from(archive.querySelectorAll('details.echoArchive-entry'));
-  const entryForHash = (hash) => details.find((entry) => '#' + entry.id === hash);
+
+  function revealDestination(hash) {
+    if (!hash || hash === '#') return null;
+    let id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch { return null; }
+    const target = document.getElementById(id);
+    if (!target || !fold?.contains(target)) return null;
+    const entry = target.closest('.echoArchive-entry');
+    if (!entry) return null;
+
+    // Open all enclosing disclosures before an anchor scroll (including task-index links).
+    let opened = false;
+    for (let node = target; node && archive.contains(node); node = node.parentElement) {
+      if (node.tagName === 'DETAILS' && !node.open) {
+        node.open = true;
+        opened = true;
+      }
+    }
+    return { target, entry, opened };
+  }
+
   function showHash() {
-    const entry = entryForHash(window.location.hash);
+    const destination = revealDestination(window.location.hash);
     jumps.forEach((link) => {
-      if (entry && link.hash === '#' + entry.id) link.setAttribute('aria-current', 'location');
+      if (destination && link.hash === '#' + destination.entry.id) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
-    if (entry) entry.open = true;
+    if (destination?.opened) destination.target.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
   window.addEventListener('hashchange', showHash);
   showHash();
+
+  document.addEventListener('click', (event) => {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || (link.target && link.target !== '_self')) return;
+    revealDestination(link.hash);
+    // Reopening the currently selected deep link doesn't fire hashchange.
+    if (link.hash === window.location.hash) showHash();
+  }, true);
 
   function handleStoryClick(event) {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest('a');
     if (!link || !event.currentTarget.contains(link)) return;
-    if (event.currentTarget === archive && link.closest('.chronicle-jump, .chronicle-siblings')) {
-      const entry = entryForHash(link.hash);
-      if (entry) entry.open = true;
-    }
     const id = link.dataset.archiveHeir;
     const data = window.AMPHOREUS;
     const modal = window.AMP && window.AMP.modal;

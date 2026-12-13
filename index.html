@@ -14,16 +14,18 @@
   });
 </script>
 <title>翁法罗斯 · AMPHOREUS｜永恒之地</title>
-<meta name="description" content="翁法罗斯（Amphoreus）主题站：无限符号与星海之下，十二位黄金裔、他们的光锥，与永恒之地的故事。v1.1.2" />
+<meta name="description" content="翁法罗斯（Amphoreus）主题站：无限符号与星海之下，十二位黄金裔、他们的光锥，与永恒之地的故事。v1.2.0" />
 <meta name="theme-color" content="#05060d" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M20 22c-5 0-9 4-9 10s4 10 9 10c8 0 16-20 24-20 5 0 9 4 9 10s-4 10-9 10c-8 0-16-20-24-20z' fill='none' stroke='%23e8c98a' stroke-width='3'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="css/style.css" />
 <link rel="stylesheet" href="css/trail-map.css" />
 <link rel="stylesheet" href="css/mem-eternity.css" />
-<link rel="stylesheet" href="css/chronicle-reading.css" />
-<link rel="stylesheet" href="css/reading-route.css" />
+<link rel="stylesheet" href="css/chronicle-reading.css?v=1.2.0" />
+<link rel="stylesheet" href="css/reading-route.css?v=1.2.0" />
 <link rel="stylesheet" href="css/titan-atlas.css" />
 <link rel="stylesheet" href="css/cyrene-epilogue.css" />
+
+<link rel="stylesheet" href="css/disclosure-motion.css" />
 </head>
 <body>
 
@@ -105,7 +107,11 @@
     <a class="route-choice route-choice-side" href="#heirs"><small>档案 · 自由探索</small><strong>查阅人物档案 <span aria-hidden="true">↗</span></strong></a>
   </nav>
 
-  <details class="world-notes"><summary>展开世界观背景 <span>黑潮、火种与三重命途</span></summary>
+  <details class="world-notes" id="world-notes">
+    <summary class="world-notes-toggle">
+      <span class="world-notes-copy"><strong>世界观背景</strong><small>黑潮、火种与三重命途</small></span>
+      <span class="world-notes-action" aria-hidden="true"><span class="world-notes-more">展开</span><span class="world-notes-less">收起</span><span class="world-notes-chevron"></span></span>
+    </summary>
   <div class="about-grid">
     <article class="about-card reveal">
       <h3>永夜与黑潮</h3>
@@ -293,10 +299,19 @@
 
 <!-- 回声纪事 -->
 <section class="echoArchive about" id="echoes" aria-labelledby="echoTitle">
-  <div class="section-head reveal">
+  <div class="section-head">
     <h2 id="echoTitle">逐火编年史</h2>
-    <p class="section-lead">从初抵奥赫玛到世界尽头，八章各有导读、人物线索和任务索引。按版本进入，展开可见该章剧情。</p>
+    <p class="section-lead">从初抵奥赫玛到世界尽头。按版本读主线，含剧情剧透。</p>
   </div>
+  <details class="chronicle-fold" id="chronicle-fold">
+
+    <summary class="chronicle-fold-toggle">
+      <span class="chronicle-fold-copy"><strong>3.0–3.7 · 八章主线</strong><small>八章剧情、人物线索与任务索引</small></span>
+      <span class="chronicle-fold-label chronicle-fold-closed" aria-hidden="true">展开章节</span>
+      <span class="chronicle-fold-label chronicle-fold-open" aria-hidden="true">收起章节</span>
+      <span class="chronicle-fold-icon" aria-hidden="true"></span>
+    </summary>
+
   <nav class="chronicle-jump" aria-label="按版本跳到编年史章节">
     <a href="#chronicle-3-0" aria-label="跳到 3.0 编年史">3.0</a>
     <a href="#chronicle-3-1" aria-label="跳到 3.1 编年史">3.1</a>
@@ -310,11 +325,20 @@
   <div class="echoArchive-grid">
     <details class="echoArchive-entry" id="chronicle-3-0">
       <summary><span class="echoArchive-index">3.0</span><span>落木逐火英雄纪<small>城门外的第一场战斗</small></span></summary>
-      <div class="echoArchive-body"><p>开拓者与丹恒抵达翁法罗斯，结识黄金裔；奥赫玛遭尼卡多利袭击。</p>
+      <div class="echoArchive-body">
+        <div class="chronicle-feature">
+          <p class="chronicle-feature-lead">开拓者与丹恒抵达翁法罗斯，结识黄金裔；奥赫玛遭尼卡多利袭击。</p>
+          <figure class="chronicle-version-art">
+            <a href="https://fastcdn.mihoyo.com/content-v2/hkrpg/127793/cce77a734df7651506f9c9852730c883_8668977584313227969.jpg" target="_blank" rel="noopener noreferrer" aria-label="查看 3.0 版本图原图（新标签页）"><img src="assets/version-art/3-0.jpg" width="1000" height="299" loading="lazy" decoding="async" alt="3.0《再创世的凯歌》官方版本宣传图"></a>
+            <figcaption><a href="https://sr.mihoyo.com/news/127793" target="_blank" rel="noopener noreferrer">米哈游官网 · 版本专题 ↗</a></figcaption>
+          </figure>
+          <div class="chronicle-feature-story">
         <div class="chronicle-links"><a href="https://wiki.biligame.com/sr/%E9%93%B6%E8%BE%87%E5%95%8A%EF%BC%8C%E8%BF%85%E8%B5%B4%E9%82%A3%E9%BB%91%E8%89%B2%E5%A4%A7%E5%9C%B0" target="_blank" rel="noopener">任务原文 · 银辇啊，迅赴那黑色大地 ↗</a>
           <button type="button" class="echoArchive-cue" data-score-cue="2">♪ 听《打碎神的冠冕》</button>
         </div>
         <div class="chronicle-reading"><h3>从城门开始</h3><p>别急着记住所有神名。初到奥赫玛，阿格莱雅让陌生的旅人看到城里的人如何生活；尼卡多利的袭击，则让人明白这座城为何不能熄灯。</p><p>从初见阿格莱雅到追查悬锋城，把「守城」和「寻找火种」分开看：前者说的是眼下要保护谁，后者才是整段旅程要走向哪里。开拓者还在这段旅程里遇见了叫声像「迷迷」的忆灵；那时，它的来历还是个谜。</p></div>
+          </div>
+        </div>
         <div class="chronicle-cast" role="group" aria-label="本章相关人物"><a href="#heirs" data-archive-heir="aglaea">阿格莱雅</a><a href="#heirs" data-archive-heir="tribbie">缇宝</a></div>
         <details class="chronicle-task-index route-place" id="place-aglaea" data-route="aglaea" data-place="奥赫玛 · 云石市集">
           <summary>阿格莱雅 · 奥赫玛 · 云石市集</summary><h4>金丝的另一端</h4><p>阿格莱雅怎样照看一座城？跟着衣匠的情报在云石市集查探异常，再回看她与初来者的交谈，便能体会她为何如此在意消息落到谁手里。</p>
@@ -326,7 +350,14 @@
     </details>
     <details class="echoArchive-entry" id="chronicle-3-1">
       <summary><span class="echoArchive-index">3.1</span><span>门扉之启，王座之终<small>王储为何迟疑？</small></span></summary>
-      <div class="echoArchive-body"><p>白厄在「纷争」试炼中受困。众人将他救出后，继承尼卡多利神权的重担落到了万敌身上。老将克拉特鲁斯盼他接过火种、称王还乡；对这位悬锋王储来说，故乡的期盼也正是他最难面对的事。</p>
+      <div class="echoArchive-body">
+        <div class="chronicle-feature">
+          <p class="chronicle-feature-lead">白厄在「纷争」试炼中受困。众人将他救出后，继承尼卡多利神权的重担落到了万敌身上。老将克拉特鲁斯盼他接过火种、称王还乡；对这位悬锋王储来说，故乡的期盼也正是他最难面对的事。</p>
+          <figure class="chronicle-version-art">
+            <a href="https://fastcdn.mihoyo.com/content-v2/hkrpg/154373/cc75b610166c37f6fc11a59154ade6ee_3339536101839667909.jpg" target="_blank" rel="noopener noreferrer" aria-label="查看 3.1 版本图原图（新标签页）"><img src="assets/version-art/3-1.jpg" width="1000" height="299" loading="lazy" decoding="async" alt="3.1《门扉之启，王座之终》官方版本宣传图"></a>
+            <figcaption><a href="https://sr.mihoyo.com/news/154373" target="_blank" rel="noopener noreferrer">米哈游官网 · 版本专题 ↗</a></figcaption>
+          </figure>
+          <div class="chronicle-feature-story">
         <div class="chronicle-links"><button type="button" data-mydei>人物档案 · 万敌</button><a href="#chronicle-kremnos">前往悬锋城 ↓</a></div>
         <aside class="chronicle-place" id="chronicle-kremnos" data-route="mydei" data-place="悬锋城" tabindex="-1" aria-labelledby="kremnos-title">
           <h3 id="kremnos-title">悬锋城</h3><p>万敌的故乡。早在第一章，开拓者便随同伴踏入悬锋城的往世，寻找破解纷争泰坦不死神躯的办法。到了第二章，同一座城成了万敌必须回答的问题：当故人盼他以王的身份归来，他要怎样面对自己的子民？</p>
@@ -336,6 +367,8 @@
           <button type="button" class="echoArchive-cue" data-score-cue="3">♪ 听《黄金色祝愿》</button>
         </div>
         <div class="chronicle-reading"><h3>神权之外，还有故乡</h3><p>白厄的试炼失利，让纷争火种的归属重新落到众人面前。万敌面对的却不只是一场试炼：若按故人的期望回乡，他也得回答自己愿不愿重新站上王座。</p><p>把克拉特鲁斯想要的归来，与万敌自己能接受的归来并排读。上一章探索的是悬锋城留下的旧痕，这一章问的是旧痕会把活人推向哪里。</p></div>
+          </div>
+        </div>
         <div class="chronicle-cast" role="group" aria-label="本章相关人物"><a href="#heirs" data-archive-heir="phainon">白厄</a></div>
         <details class="chronicle-task-index route-place" id="place-tribbie" data-route="tribbie" data-place="雅努萨波利斯">
           <summary>缇宝 · 雅努萨波利斯</summary><h4>走进信使的梦</h4><p>在奥赫玛，旅人先认识了传递预言的信使。这一次，从缇宝的梦回望门径圣城，听她和姐妹们的往事，再读她们口中的「我们」。</p>
@@ -347,10 +380,19 @@
     </details>
     <details class="echoArchive-entry" id="chronicle-3-2">
       <summary><span class="echoArchive-index">3.2</span><span>走过安眠地的花丛<small>谁能替一个人取回未来？</small></span></summary>
-      <div class="echoArchive-body"><p>开拓者在岁月试炼中发现自己的生死困境，遐蝶的冥界之行揭开死亡权能的代价。</p>
+      <div class="echoArchive-body">
+        <div class="chronicle-feature">
+          <p class="chronicle-feature-lead">开拓者在岁月试炼中发现自己的生死困境，遐蝶的冥界之行揭开死亡权能的代价。</p>
+          <figure class="chronicle-version-art">
+            <a href="https://fastcdn.mihoyo.com/content-v2/hkrpg/155262/c2daff5374154dd165fb3eecb420c763_6692783708154476761.jpg" target="_blank" rel="noopener noreferrer" aria-label="查看 3.2 版本图原图（新标签页）"><img src="assets/version-art/3-2.jpg" width="1000" height="299" loading="lazy" decoding="async" alt="3.2《走过安眠地的花丛》官方版本宣传图"></a>
+            <figcaption><a href="https://sr.mihoyo.com/news/155262" target="_blank" rel="noopener noreferrer">米哈游官网 · 版本专题 ↗</a></figcaption>
+          </figure>
+          <div class="chronicle-feature-story">
         <div class="chronicle-links"><a href="https://wiki.biligame.com/sr/%E7%BA%BA%E9%94%A4%E5%95%8A%EF%BC%8C%E9%9A%BE%E7%BA%B4%E5%B2%81%E6%9C%88%E7%9A%84%E7%BB%8F%E7%BA%AC" target="_blank" rel="noopener">任务原文 · 纺锤啊，难纴岁月的经纬 ↗</a>
         </div>
         <div class="chronicle-reading"><h3>把死亡和告别分开读</h3><p>开拓者与遐蝶踏向冥界时，生死不再只是火种的能力名称。遐蝶要面对的是：让别人重新走回生者的世界，是否意味着自己必须留下。</p><p>同章里的那刻夏代表另一条观看路径。他追问的是怎样判断真相；遐蝶面对的则是，即使知道了真相，仍要作出什么选择。</p></div>
+          </div>
+        </div>
         <div class="chronicle-cast" role="group" aria-label="本章相关人物"><a href="#heirs" data-archive-heir="castorice">遐蝶</a><a href="#heirs" data-archive-heir="anaxa">那刻夏</a></div>
         <details class="chronicle-task-index route-place" id="place-castorice" data-route="castorice" data-place="斯缇科西亚 · 冥河">
           <summary>遐蝶 · 斯缇科西亚 · 冥河</summary><h4>谁来送别引渡者</h4><p>沿龙骸古城的线索走向冥河。遐蝶陪开拓者穿过生死边界，到了该离开的时候，两人却要走向不同的岸。</p>
@@ -366,10 +408,19 @@
     </details>
     <details class="echoArchive-entry" id="chronicle-3-3">
       <summary><span class="echoArchive-index">3.3</span><span>在黎明升起时坠落<small>黎明前的两场伏击</small></span></summary>
-      <div class="echoArchive-body"><p>树庭的刺杀与元老院的行动交织，开拓者和丹恒分头追查危机。</p>
+      <div class="echoArchive-body">
+        <div class="chronicle-feature">
+          <p class="chronicle-feature-lead">树庭的刺杀与元老院的行动交织，开拓者和丹恒分头追查危机。</p>
+          <figure class="chronicle-version-art">
+            <a href="https://fastcdn.mihoyo.com/content-v2/hkrpg/155860/928beca07e896ecb4b24a1754c65f34e_8675600698076239418.jpg" target="_blank" rel="noopener noreferrer" aria-label="查看 3.3 版本图原图（新标签页）"><img src="assets/version-art/3-3.jpg" width="1000" height="299" loading="lazy" decoding="async" alt="3.3《在黎明升起时坠落》官方版本宣传图"></a>
+            <figcaption><a href="https://sr.mihoyo.com/news/155860" target="_blank" rel="noopener noreferrer">米哈游官网 · 版本专题 ↗</a></figcaption>
+          </figure>
+          <div class="chronicle-feature-story">
         <div class="chronicle-links"><a href="https://wiki.biligame.com/sr/%E6%98%9F%E7%A9%BA%E5%95%8A%EF%BC%8C%E4%B8%BA%E7%BA%B7%E4%B9%B1%E5%8D%83%E5%BF%B5%E6%BF%AF%E6%B4%97" target="_blank" rel="noopener">任务原文 · 星空啊，为纷乱千念濯洗 ↗</a>
         </div>
         <div class="chronicle-reading"><h3>地面和天空是两条线</h3><p>地面上，树庭与元老院的风波仍在发酵；另一边，风堇与同伴向天空泰坦的试炼前进。别把这章只当成一场大战：它一边收紧城里的危机，一边把逐火推到必须向上走的时刻。</p><p>可以先从风堇的视角看天空试炼，再回来看仍在地面奔走的人。所谓黎明，并不是所有人都能在同一处亲眼见到。</p></div>
+          </div>
+        </div>
         <div class="chronicle-cast" role="group" aria-label="本章相关人物"><a href="#heirs" data-archive-heir="hyacine">风堇</a><a href="#heirs" data-archive-heir="cipher">赛飞儿</a></div>
         <details class="chronicle-task-index route-place" id="place-hyacine" data-route="hyacine" data-place="晨昏之眼">
           <summary>风堇 · 晨昏之眼</summary><h4>医师为何望向天空</h4><p>从穹顶关塞进入晨昏之眼，循浑象仪留下的天象读回往事。风堇平日救治的是眼前的病人，这一次，她面对的是整片天空。</p>
@@ -385,11 +436,20 @@
     </details>
     <details class="echoArchive-entry" id="chronicle-3-4">
       <summary><span class="echoArchive-index">3.4</span><span>因为太阳将要毁伤<small>从白厄的童年重读预言</small></span></summary>
-      <div class="echoArchive-body"><p>白厄的回忆揭示逐火之旅与反复演算的关系，以及翁法罗斯和铁墓之间的联系。</p>
+      <div class="echoArchive-body">
+        <div class="chronicle-feature">
+          <p class="chronicle-feature-lead">白厄的回忆揭示逐火之旅与反复演算的关系，以及翁法罗斯和铁墓之间的联系。</p>
+          <figure class="chronicle-version-art">
+            <a href="https://fastcdn.mihoyo.com/content-v2/hkrpg/157215/c5f8bb77204512d597be006f527c859c_3197540579161779469.jpg" target="_blank" rel="noopener noreferrer" aria-label="查看 3.4 版本图原图（新标签页）"><img src="assets/version-art/3-4.jpg" width="1000" height="299" loading="lazy" decoding="async" alt="3.4《因为太阳将要毁伤》官方版本宣传图"></a>
+            <figcaption><a href="https://sr.mihoyo.com/news/157215" target="_blank" rel="noopener noreferrer">米哈游官网 · 版本专题 ↗</a></figcaption>
+          </figure>
+          <div class="chronicle-feature-story">
         <div class="chronicle-links"><a href="https://wiki.biligame.com/sr/%E8%8B%B1%E9%9B%84%E5%95%8A%EF%BC%8C%E5%85%91%E7%8E%B0%E9%82%A3%E6%9F%93%E8%A1%80%E7%9A%84%E5%86%80%E6%9C%9B" target="_blank" rel="noopener">任务原文 · 英雄啊，兑现那染血的冀望 ↗</a>
           <button type="button" class="echoArchive-cue" data-score-cue="4">♪ 听《深爱的世界》</button>
         </div>
         <div class="chronicle-reading"><h3>先看白厄，再谈循环</h3><p>这一章先把镜头交还给白厄的过去。故乡、同行者和反复走过的路，把此前看似单向推进的逐火之旅，变成需要从头再读的故事。</p><p>知道世界受到反复演算后，预言不再只是终点的提示。回头看白厄沿途的选择，会发现本章真正的问题不是他能否再走一次，而是为什么还愿意再走。</p></div>
+          </div>
+        </div>
         <div class="chronicle-cast" role="group" aria-label="本章相关人物"><a href="#heirs" data-archive-heir="phainon">白厄</a><a href="#thirteen" data-archive-heir="cyrene">昔涟</a></div>
         <details class="chronicle-task-index route-place" id="place-phainon" data-route="phainon" data-place="哀丽秘榭">
           <summary>白厄 · 哀丽秘榭</summary><h4>英雄也有归处</h4><p>先回到白厄还是村中少年时的家乡，再看他走向火种。哀丽秘榭里的熟人和日常，让后来反复出现的「救世」有了具体的面孔。</p>
@@ -401,10 +461,19 @@
     </details>
     <details class="echoArchive-entry" id="chronicle-3-5">
       <summary><span class="echoArchive-index">3.5</span><span>英雄未死之前<small>改写火种需要怎样的代价？</small></span></summary>
-      <div class="echoArchive-body"><p>开拓者与昔涟商议对抗铁墓，试图借律法的力量改变负世火种与再创世的结果。</p>
+      <div class="echoArchive-body">
+        <div class="chronicle-feature">
+          <p class="chronicle-feature-lead">开拓者与昔涟商议对抗铁墓，试图借律法的力量改变负世火种与再创世的结果。</p>
+          <figure class="chronicle-version-art">
+            <a href="https://fastcdn.mihoyo.com/content-v2/hkrpg/158203/7e6092ffd3be66d57c63f004b1bddd76_2116862924099024376.jpg" target="_blank" rel="noopener noreferrer" aria-label="查看 3.5 版本图原图（新标签页）"><img src="assets/version-art/3-5.jpg" width="1000" height="299" loading="lazy" decoding="async" alt="3.5《英雄未死之前》官方版本宣传图"></a>
+            <figcaption><a href="https://sr.mihoyo.com/news/158203" target="_blank" rel="noopener noreferrer">米哈游官网 · 版本专题 ↗</a></figcaption>
+          </figure>
+          <div class="chronicle-feature-story">
         <div class="chronicle-links"><a href="https://wiki.biligame.com/sr/%E6%B5%81%E5%B9%B4%E5%95%8A%EF%BC%8C%E6%B8%A1%E6%88%91%E6%BC%82%E6%B8%B8%E5%8D%83%E7%99%BE%E8%BD%BD" target="_blank" rel="noopener">任务原文 · 流年啊，渡我漂游千百载 ↗</a>
         </div>
         <div class="chronicle-reading"><h3>从律法入手，而非重走旧路</h3><p>开拓者和昔涟讨论下一次再创世的风险，转向律法寻找改写结果的可能。刻律德菈与海瑟音的故事让这条路不只是一个设定谜题，也关乎制定规则的人能否承受规则留下的代价。</p><p>重读这一章时，可以分别记下两件事：众人想改变的结局是什么，他们准备借哪一条规则打开缺口。这样到长夜篇，时间与记忆的线索不容易混在一起。</p></div>
+          </div>
+        </div>
         <div class="chronicle-cast" role="group" aria-label="本章相关人物"><a href="#heirs" data-archive-heir="cerydra">刻律德菈</a><a href="#heirs" data-archive-heir="hysilens">海瑟音</a></div>
         <details class="chronicle-task-index route-place" id="place-hysilens" data-route="hysilens" data-place="斯缇科西亚 · 水宫">
           <summary>海瑟音 · 斯缇科西亚 · 水宫</summary><h4>听海底留下的证词</h4><p>走入被海水掩埋的宫殿，追索骑士与君主曾经并肩的日子。海瑟音对旧日的眷恋与守护之意，在这一段重逢里交织起来。</p>
@@ -420,10 +489,19 @@
     </details>
     <details class="echoArchive-entry" id="chronicle-3-6">
       <summary><span class="echoArchive-index">3.6</span><span>于长夜重返大地<small>谁来决定该留下的记忆？</small></span></summary>
-      <div class="echoArchive-body"><p>长夜月、三月七的记忆和丹恒的归途成为主线，世界内外不同的时间流速影响救援。</p>
+      <div class="echoArchive-body">
+        <div class="chronicle-feature">
+          <p class="chronicle-feature-lead">长夜月、三月七的记忆和丹恒的归途成为主线，世界内外不同的时间流速影响救援。</p>
+          <figure class="chronicle-version-art">
+            <a href="https://fastcdn.mihoyo.com/content-v2/hkrpg/159390/2d54c38fd0f633480d1f69f752159539_538632842625349033.jpg" target="_blank" rel="noopener noreferrer" aria-label="查看 3.6 版本图原图（新标签页）"><img src="assets/version-art/3-6.jpg" width="1000" height="299" loading="lazy" decoding="async" alt="3.6《于长夜重返大地》官方版本宣传图"></a>
+            <figcaption><a href="https://sr.mihoyo.com/news/159390" target="_blank" rel="noopener noreferrer">米哈游官网 · 版本专题 ↗</a></figcaption>
+          </figure>
+          <div class="chronicle-feature-story">
         <div class="chronicle-links"><a href="https://wiki.biligame.com/sr/%E9%95%BF%E5%A4%9C%E5%95%8A%EF%BC%8C%E5%85%88%E4%BA%8E%E9%BB%8E%E6%98%8E%E5%89%8D%E5%88%B0%E6%9D%A5" target="_blank" rel="noopener">任务原文 · 长夜啊，先于黎明前到来 ↗</a>
         </div>
         <div class="chronicle-reading"><h3>一条路为记忆，一条路为归来</h3><p>长夜月让三月七的记忆成为问题本身，丹恒则从另一条路尝试回到同伴身边。把两条线并读，会发现「回来」既是抵达某个地方，也是重新找到自己想保护的人。</p><p>读德谬歌矩阵相关对白时，记得区分角色自己的理解与剧情已经证实的事。长夜月对浮黎和记忆的解释是她的立场，不等同于全知叙述。</p></div>
+          </div>
+        </div>
         <div class="chronicle-cast" role="group" aria-label="本章相关人物"><a href="#heirs" data-archive-heir="evernight">长夜月</a><a href="#heirs" data-archive-heir="danheng">丹恒 · 腾荒</a></div>
         <details class="chronicle-task-index route-place" id="place-evernight" data-route="evernight" data-place="无名泰坦大墓 · 德谬歌矩阵">
           <summary>长夜月 · 无名泰坦大墓 · 德谬歌矩阵</summary><h4>谁有权留下记忆</h4><p>进入大墓，沿着昔涟留下的涟漪抵达矩阵。长夜月在这里谈起浮黎的瞥视；读她的判断时，也可以想想开拓者为何愿意给记忆另一种归宿。</p>
@@ -439,11 +517,20 @@
     </details>
     <details class="echoArchive-entry" id="chronicle-3-7">
       <summary><span class="echoArchive-index">3.7</span><span>成为昨日的明天<small>在世界尽头赴约</small></span></summary>
-      <div class="echoArchive-body"><p>开拓者承担负世试炼，与昔涟拼合记忆，与同伴共同迎向铁墓。</p>
+      <div class="echoArchive-body">
+        <div class="chronicle-feature">
+          <p class="chronicle-feature-lead">开拓者承担负世试炼，与昔涟拼合记忆，与同伴共同迎向铁墓。</p>
+          <figure class="chronicle-version-art">
+            <a href="https://fastcdn.mihoyo.com/content-v2/hkrpg/160595/cf313854dd5b2fa0c961e225819744f0_7425483896620965410.jpg" target="_blank" rel="noopener noreferrer" aria-label="查看 3.7 版本图原图（新标签页）"><img src="assets/version-art/3-7.jpg" width="1000" height="299" loading="lazy" decoding="async" alt="3.7《成为昨日的明天》官方版本宣传图"></a>
+            <figcaption><a href="https://sr.mihoyo.com/news/160595" target="_blank" rel="noopener noreferrer">米哈游官网 · 版本专题 ↗</a></figcaption>
+          </figure>
+          <div class="chronicle-feature-story">
         <div class="chronicle-links"><a href="https://wiki.biligame.com/sr/%E6%99%A8%E6%9B%A6%E5%95%8A%EF%BC%8C%E5%86%8D%E6%8A%9A%E6%98%A0%E9%81%A5%E8%BF%9C%E5%9C%B0%E5%B9%B3" target="_blank" rel="noopener">任务原文 · 晨曦啊，再抚映遥远地平 ↗</a>
           <button type="button" class="echoArchive-cue" data-score-cue="1">♪ 听《再创世》</button>
         </div>
         <div class="chronicle-reading"><h3>决战之外，还有一场道别</h3><p>星穹列车和黄金裔迎向铁墓时，昔涟与开拓者的故事并没有只剩战斗。重回哀丽秘榭的海边，过去散落的记忆和眼前的道别终于有了落脚点。</p><p>读完可以回到 3.0：第一次走进奥赫玛，人们想保住的是一座城的灯；到了终章，读者才知道那些被保存下来的记忆为什么同样值得守护。</p></div>
+          </div>
+        </div>
         <div class="chronicle-cast" role="group" aria-label="本章相关人物"><a href="#thirteen" data-archive-heir="cyrene">昔涟</a><a href="#heirs" data-archive-heir="phainon">白厄</a></div>
         <details class="chronicle-task-index route-place" id="place-cyrene" data-route="cyrene" data-place="哀丽秘榭 · 码头">
           <summary>昔涟 · 哀丽秘榭 · 码头</summary><h4>决战前再看一次海</h4><p>与昔涟走到家乡的码头，听她讲述往事。终章把告别留在海边，也把关于记忆的答案放回两个人曾经共同走过的地方。</p>
@@ -454,6 +541,8 @@
       </div>
     </details>
   </div>
+  </details>
+
 </section>
 
 <!-- 十二黄金裔 -->
@@ -688,7 +777,7 @@
 <footer class="foot">
   <div class="foot-inf">∞</div>
   <p class="foot-line">愿此行，终抵群星。</p>
-  <p class="foot-meta">翁法罗斯 · AMPHOREUS　|　非官方同人主题站　|　v1.1.2</p>
+  <p class="foot-meta">翁法罗斯 · AMPHOREUS　|　非官方同人主题站　|　v1.2.0</p>
   <p class="foot-note">设定与角色版权归米哈游 / HoYoverse 所有，配乐由 HOYO-MiX 创作。本站仅作同人展示，不用于任何商业用途。</p>
 </footer>
 
@@ -1018,7 +1107,9 @@
 </dialog>
 <script src="js/trail-map.js"></script>
 <script src="js/mem-eternity.js"></script>
-<script src="js/chronicle-reading.js"></script>
+<script src="js/disclosure-motion.js"></script>
+
+<script src="js/chronicle-reading.js?v=1.2.0"></script>
 <script src="js/cyrene-epilogue.js"></script>
 </body>
 </html>
